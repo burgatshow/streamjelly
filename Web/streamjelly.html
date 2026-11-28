@@ -7,6 +7,8 @@
 <body>
 <div id="StreamJellyPage" data-role="page" class="page type-interior pluginConfigurationPage" data-title="StreamJelly">
 <style>
+/* StreamJelly – the SeeJelly look: glass panels on a soft violet / cyan glow, the icon's gradient,
+   cyan accent, pill navigation, tvOS-style focus (lift and sheen). */
 #StreamJellyPage {
     --si-text: #f2f5f7;
     --si-muted: rgba(235,240,245,.64);
@@ -14,8 +16,8 @@
     --si-faint: rgba(255,255,255,.07);
     --si-line: rgba(255,255,255,.10);
     --si-line-hi: rgba(255,255,255,.22);
-    --si-surface: rgba(28,33,38,.58);
-    --si-surface-2: rgba(255,255,255,.045);
+    --si-glass: rgba(28,33,38,.58);
+    --si-glass-2: rgba(255,255,255,.045);
     --si-accent: #3FE0F7;
     --si-accent-ink: #061f33;
     --si-gradient: linear-gradient(100deg, #8B3FF0 0%, #E57CF7 35%, #3FE0F7 70%, #1F7CF0 100%);
@@ -26,99 +28,141 @@
     --si-transcode: #ffb23f;
     --si-burn: #ff6f61;
     --si-hw: #b896ff;
-    --si-brand: #3FE0F7;
 }
-#StreamJellyPage .si { max-width: 1280px; margin: 0 auto; padding: 1.6em 1.6em 4em; color: var(--si-text); font-variant-numeric: tabular-nums; }
+#StreamJellyPage .si { position: relative; isolation: isolate; max-width: 1280px; margin: 0 auto; padding: 1.6em 1.6em 4em; color: var(--si-text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
 #StreamJellyPage .si * { box-sizing: border-box; }
+#StreamJellyPage .si [hidden] { display: none !important; }
 
-/* ---------- top bar ---------- */
-#StreamJellyPage .si-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.2em 2.5em; margin-bottom: 2em; }
-#StreamJellyPage .si-bar h1 { font-size: 1.9em; font-weight: 700; letter-spacing: -.02em; margin: 0; line-height: 1.1; }
-#StreamJellyPage .si-bar .si-sub { color: var(--si-muted); font-size: .9em; margin-top: .35em; }
-#StreamJellyPage .si-totals { display: flex; gap: 2.2em; margin-left: auto; }
-#StreamJellyPage .si-total b { display: block; font-size: 1.6em; font-weight: 650; line-height: 1.1; }
-#StreamJellyPage .si-total span { color: var(--si-muted); font-size: .82em; }
+/* glow behind everything */
+#StreamJellyPage .si-glow { position: absolute; inset: -2em 0 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: 0 0 40px 40px; }
+#StreamJellyPage .si-glow::before { content: ""; position: absolute; inset: -20%;
+    background:
+        radial-gradient(38% 26% at 12% 4%, rgba(139,63,240,.38), transparent 70%),
+        radial-gradient(34% 24% at 92% 10%, rgba(63,224,247,.20), transparent 70%),
+        radial-gradient(40% 30% at 50% 60%, rgba(31,124,240,.18), transparent 70%);
+    animation: si-drift 40s ease-in-out infinite alternate; }
+@keyframes si-drift { to { transform: translate(3%, 2%) scale(1.06); } }
+
+/* glass surface used by panels, tiles and cards */
+#StreamJellyPage .si-glass, #StreamJellyPage .si-total, #StreamJellyPage .si-session, #StreamJellyPage .si-settings, #StreamJellyPage .si-empty {
+    background: var(--si-glass); border: 1px solid var(--si-line);
+    backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.32); }
+
+/* ---------- page header ---------- */
+#StreamJellyPage .si-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2em 2em; margin-bottom: 1.4em; }
+#StreamJellyPage .si-brand { display: flex; align-items: center; gap: .55em; }
+#StreamJellyPage .si-brand svg { width: 2.8em; height: 2.8em; flex: none; filter: drop-shadow(0 6px 18px rgba(139,63,240,.45)); }
+#StreamJellyPage .si-bar h1 { margin: 0; font-size: 2.1em; line-height: 1.1; font-weight: 800; letter-spacing: -.035em; background: var(--si-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#StreamJellyPage .si-sub { color: var(--si-muted); font-size: .85em; margin-top: .3em; }
+#StreamJellyPage .si-totals { display: flex; flex-wrap: wrap; gap: .6em; margin-left: auto; }
+#StreamJellyPage .si-total { position: relative; overflow: hidden; min-width: 7.5em; padding: .6em 1.05em .65em; border-radius: 18px; }
+#StreamJellyPage .si-total b { display: block; font-size: 1.45em; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; }
+#StreamJellyPage .si-total span { color: var(--si-muted); font-size: .78em; }
 #StreamJellyPage .si-total.is-transcode b { color: var(--si-transcode); }
-#StreamJellyPage .si-gear { background: none; border: 1px solid var(--si-line); color: var(--si-muted); border-radius: 8px; padding: .45em .8em; cursor: pointer; font: inherit; font-size: .85em; }
-#StreamJellyPage .si-gear:hover, #StreamJellyPage .si-gear[aria-expanded="true"] { color: var(--si-text); border-color: rgba(255,255,255,.25); }
-#StreamJellyPage .si-settings { display: none; flex-wrap: wrap; gap: 1em 1.6em; align-items: center; padding: 1em 1.2em; margin: -1em 0 2em; border: 1px solid var(--si-line); border-radius: 10px; font-size: .9em; }
-#StreamJellyPage .si-settings.open { display: flex; }
-#StreamJellyPage .si-settings label { display: flex; gap: .45em; align-items: center; color: var(--si-muted); }
-#StreamJellyPage .si-settings input[type=number] { width: 4.2em; background: var(--si-faint); border: 1px solid var(--si-line); color: var(--si-text); border-radius: 6px; padding: .3em .4em; font: inherit; }
-#StreamJellyPage .si-settings .si-save { margin-left: auto; background: var(--si-brand); color: #fff; border: 0; border-radius: 6px; padding: .5em 1.1em; font: inherit; font-weight: 600; cursor: pointer; }
+#StreamJellyPage .si-total .si-spark { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; opacity: .35; pointer-events: none; }
+#StreamJellyPage .si-total b, #StreamJellyPage .si-total span { position: relative; z-index: 1; }
+#StreamJellyPage .si-total .si-spark svg { width: 100%; height: 100%; display: block; }
 
-/* ---------- session ---------- */
-#StreamJellyPage #siSessions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 1.1em; align-items: start; }
-#StreamJellyPage .si-session { position: relative; grid-column: 1 / -1; border-radius: 16px; overflow: hidden; margin: .4em 0 1em; background: var(--si-surface); border: 1px solid var(--si-line); }
-#StreamJellyPage .si-session.just-opened { animation: si-open .22s ease-out; }
-@keyframes si-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+/* pill navigation */
+#StreamJellyPage .si-nav { display: inline-flex; gap: .25em; padding: .3em; margin-bottom: 1.6em; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--si-line); }
+#StreamJellyPage .si-nav button { border: 0; background: none; color: var(--si-muted); font: inherit; font-weight: 650; font-size: .92em; padding: .5em 1.2em; border-radius: 999px; cursor: pointer; transition: background .25s var(--si-ease), color .25s var(--si-ease); }
+#StreamJellyPage .si-nav button:hover { color: var(--si-text); background: rgba(255,255,255,.08); }
+#StreamJellyPage .si-nav button[aria-selected="true"] { background: #fff; color: #000; }
 
-/* ---------- compact card ---------- */
-#StreamJellyPage .si-card { display: flex; gap: 1em; padding: .85em; border-radius: 14px; background: var(--si-surface); border: 1px solid var(--si-line); cursor: pointer; color: inherit; text-align: left; transition: border-color .15s, background-color .15s; }
-#StreamJellyPage .si-card:hover { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.055); }
-#StreamJellyPage .si-card:focus-visible { outline: 2px solid var(--si-brand); outline-offset: 2px; }
-#StreamJellyPage .si-card-cover { width: 68px; aspect-ratio: 2/3; flex: none; border-radius: 7px; background: var(--si-faint) center/cover; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-#StreamJellyPage .si-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-#StreamJellyPage .si-card-title { font-size: 1.05em; font-weight: 650; line-height: 1.25; margin: .1em 0 .15em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-#StreamJellyPage .si-card-top { display: flex; align-items: flex-start; gap: .6em; }
-#StreamJellyPage .si-card-top > div { flex: 1; min-width: 0; }
-#StreamJellyPage .si-card-mode { flex: none; font-size: .72em; font-weight: 700; padding: .2em .65em; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; }
+/* ---------- shelf of playback cards (landscape, backdrop image) ---------- */
+#StreamJellyPage .si-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 1.3em; }
+#StreamJellyPage .si-card { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; cursor: pointer; color: var(--si-text);
+    background: #15181d center / cover no-repeat; border: 1px solid var(--si-line);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 44px rgba(0,0,0,.35);
+    transition: transform .35s var(--si-ease), box-shadow .35s var(--si-ease), border-color .35s var(--si-ease); }
+#StreamJellyPage .si-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,13,.95) 0%, rgba(8,10,13,.55) 45%, rgba(8,10,13,.05) 75%); }
+#StreamJellyPage .si-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s var(--si-ease);
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.14) 48%, transparent 66%); }
+#StreamJellyPage .si-card:hover, #StreamJellyPage .si-card:focus-visible { transform: translateY(-4px) scale(1.015); border-color: var(--si-line-hi); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 70px rgba(0,0,0,.5); }
+#StreamJellyPage .si-card:hover::after, #StreamJellyPage .si-card:focus-visible::after { opacity: 1; }
+#StreamJellyPage .si-card-noimg { background-image: radial-gradient(70% 90% at 20% 10%, rgba(139,63,240,.55), transparent 70%), radial-gradient(60% 80% at 90% 30%, rgba(63,224,247,.3), transparent 70%); }
+#StreamJellyPage .si-card-top { position: absolute; top: .9em; left: .9em; right: .9em; display: flex; justify-content: space-between; align-items: center; gap: .5em; }
+#StreamJellyPage .si-card-body { position: absolute; left: 1.1em; right: 1.1em; bottom: .95em; }
 #StreamJellyPage .si-card-sub { color: var(--si-muted); font-size: .8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#StreamJellyPage .si-card-who { font-size: .85em; color: #c9ced4; margin-top: .35em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#StreamJellyPage .si-card-who span + span::before { content: ""; display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--si-muted); vertical-align: middle; margin: 0 .55em; }
-#StreamJellyPage .si-card-progress { margin-top: auto; padding-top: .7em; }
-#StreamJellyPage .si-card-progress .si-track { height: 3px; }
-#StreamJellyPage .si-card-progress .t { display: flex; justify-content: space-between; font-size: .74em; color: var(--si-muted); margin-top: .35em; }
-#StreamJellyPage .si-card.is-paused .si-track b { background: var(--si-muted); }
-#StreamJellyPage .si-collapse { background: rgba(255,255,255,.08); border: 0; color: var(--si-text); border-radius: 999px; padding: .4em .9em; font: inherit; font-size: .8em; cursor: pointer; }
-#StreamJellyPage .si-collapse:hover { background: rgba(255,255,255,.16); }
-#StreamJellyPage .si-hero { position: relative; display: flex; gap: 1.4em; align-items: flex-end; padding: 1.4em 1.6em 1.2em; isolation: isolate; }
-#StreamJellyPage .si-hero-bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center 25%; opacity: .38; }
-#StreamJellyPage .si-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,18,22,.96) 0%, rgba(16,18,22,.75) 45%, rgba(16,18,22,.35) 100%), linear-gradient(0deg, rgba(16,18,22,1) 0%, rgba(16,18,22,0) 60%); }
-#StreamJellyPage .si-poster { width: 92px; aspect-ratio: 2/3; border-radius: 8px; background: var(--si-faint) center/cover; flex: none; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
-#StreamJellyPage .si-heading { min-width: 0; flex: 1; }
-#StreamJellyPage .si-series { color: var(--si-muted); font-size: .92em; margin-bottom: .15em; }
-#StreamJellyPage .si-name { font-size: 1.55em; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; margin: 0 0 .55em; }
-#StreamJellyPage .si-who { display: flex; flex-wrap: wrap; gap: .4em; }
-#StreamJellyPage .si-chip { font-size: .8em; padding: .25em .65em; border-radius: 999px; background: rgba(255,255,255,.08); color: #d5d9de; white-space: nowrap; }
-#StreamJellyPage .si-preview { flex: none; align-self: center; width: 256px; text-align: center; }
-#StreamJellyPage .si-preview-img { width: 100%; border-radius: 8px; background-color: rgba(0,0,0,.4); background-repeat: no-repeat; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
-#StreamJellyPage .si-preview-cap { font-size: .75em; color: var(--si-muted); margin-top: .4em; }
-#StreamJellyPage .si-preview-none { font-size: .78em; color: var(--si-muted); max-width: 200px; text-align: center; }
-#StreamJellyPage .si-mode { text-align: right; flex: none; align-self: flex-start; }
-#StreamJellyPage .si-actions { display: flex; gap: .6em; align-items: center; justify-content: flex-end; }
-#StreamJellyPage .si-mode-name { display: inline-block; font-weight: 700; font-size: .95em; padding: .35em .85em; border-radius: 999px; border: 1.5px solid currentColor; }
-#StreamJellyPage .si-mode-note { color: var(--si-muted); font-size: .8em; margin-top: .45em; }
+#StreamJellyPage .si-card-title { font-size: 1.2em; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#StreamJellyPage .si-card-who { font-size: .82em; color: #d3d8de; margin-top: .2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#StreamJellyPage .si-card-time { display: flex; justify-content: space-between; font-size: .72em; color: var(--si-muted); margin-top: .35em; }
+#StreamJellyPage .si-card .si-track { margin-top: .6em; height: 4px; }
+#StreamJellyPage .si-pause { font-size: .72em; font-weight: 700; padding: .25em .7em; border-radius: 999px; background: rgba(0,0,0,.5); color: var(--si-text); border: 1px solid var(--si-line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* mode badges (cards, detail header) */
+#StreamJellyPage .si-badge { font-size: .74em; font-weight: 750; padding: .28em .8em; border-radius: 999px; white-space: nowrap;
+    background: color-mix(in srgb, currentColor 18%, rgba(0,0,0,.45)); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 50%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 #StreamJellyPage .m-DirectPlay { color: var(--si-direct); }
 #StreamJellyPage .m-DirectStream { color: var(--si-copy); }
 #StreamJellyPage .m-Transcode { color: var(--si-transcode); }
 #StreamJellyPage .m-Unknown { color: var(--si-muted); }
 
-#StreamJellyPage .si-time { display: flex; align-items: center; gap: .9em; padding: 0 1.6em 1.2em; font-size: .82em; color: var(--si-muted); }
-#StreamJellyPage .si-track { position: relative; flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
-#StreamJellyPage .si-track i { position: absolute; inset: 0 auto 0 0; background: rgba(255,255,255,.18); }
-#StreamJellyPage .si-track b { position: absolute; inset: 0 auto 0 0; background: var(--si-brand); border-radius: 4px; }
-#StreamJellyPage .si-paused { color: var(--si-text); font-weight: 600; }
+/* progress */
+#StreamJellyPage .si-track { position: relative; height: 5px; border-radius: 5px; background: rgba(255,255,255,.14); overflow: hidden; }
+#StreamJellyPage .si-track i { position: absolute; inset: 0 auto 0 0; background: rgba(255,255,255,.22); }
+#StreamJellyPage .si-track b { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--si-gradient); background-size: 100vw 100%; }
+#StreamJellyPage .is-paused .si-track b { background: var(--si-dim); }
 
-/* ---------- streams: summary + one tile per stream ---------- */
-#StreamJellyPage .si-sum { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: .9em; align-items: start; padding: .9em 1.1em; border-radius: 18px; margin: .2em 0 1em;
+/* empty / error */
+#StreamJellyPage .si-empty { text-align: center; padding: 3.5em 1.5em; border-radius: 28px; color: var(--si-muted); }
+#StreamJellyPage .si-empty svg { width: 6em; height: 6em; display: block; margin: 0 auto 1em; filter: drop-shadow(0 10px 26px rgba(139,63,240,.45)); animation: si-bob 6s ease-in-out infinite; }
+@keyframes si-bob { 50% { transform: translateY(-8px); } }
+#StreamJellyPage .si-empty b { display: block; color: var(--si-text); font-size: 1.3em; letter-spacing: -.02em; margin-bottom: .3em; }
+#StreamJellyPage .si-error { padding: 1em 1.2em; border-radius: 20px; background: rgba(255,111,97,.12); border: 1px solid rgba(255,111,97,.35); color: #ffb3aa; margin-bottom: 1.5em; }
+
+/* ---------- detail page ---------- */
+#StreamJellyPage .si-back { display: inline-flex; align-items: center; gap: .4em; margin-bottom: 1em; padding: .5em 1.1em .5em .8em; border-radius: 999px; border: 1px solid var(--si-line); background: rgba(255,255,255,.08); color: var(--si-text); font: inherit; font-weight: 650; font-size: .9em; cursor: pointer; transition: background .25s var(--si-ease), color .25s var(--si-ease); }
+#StreamJellyPage .si-back:hover { background: #fff; color: #000; }
+#StreamJellyPage .si-back svg { width: 1.1em; height: 1.1em; }
+#StreamJellyPage .si-session { position: relative; border-radius: 30px; overflow: hidden; }
+#StreamJellyPage .si-session.just-opened { animation: si-open .3s var(--si-ease); }
+@keyframes si-open { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+#StreamJellyPage .si-hero { position: relative; display: flex; flex-wrap: wrap; gap: 1.4em; align-items: flex-end; padding: 2em 1.8em 1.4em; min-height: 260px; isolation: isolate; }
+#StreamJellyPage .si-hero-bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center 25%; opacity: .6; }
+#StreamJellyPage .si-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,16,20,.94) 0%, rgba(14,16,20,.6) 50%, rgba(14,16,20,.2) 100%), linear-gradient(0deg, rgba(24,28,33,1) 0%, rgba(24,28,33,0) 70%); }
+#StreamJellyPage .si-poster { width: 110px; aspect-ratio: 2/3; border-radius: 16px; background: var(--si-faint) center/cover; flex: none; box-shadow: 0 16px 38px rgba(0,0,0,.55); }
+#StreamJellyPage .si-heading { min-width: 0; flex: 1 1 280px; }
+#StreamJellyPage .si-series { color: var(--si-muted); font-size: .95em; margin-bottom: .2em; }
+#StreamJellyPage .si-name { font-size: 2em; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; margin: 0 0 .5em; }
+#StreamJellyPage .si-who { display: flex; flex-wrap: wrap; gap: .4em; align-items: center; }
+#StreamJellyPage .si-chip { font-size: .8em; padding: .28em .75em; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid var(--si-line); white-space: nowrap; }
+#StreamJellyPage .si-hero .si-badge { font-size: .85em; padding: .35em .95em; }
+#StreamJellyPage .si-hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: .8em; flex: none; margin-left: auto; }
+#StreamJellyPage .si-preview { width: 260px; }
+#StreamJellyPage .si-preview-img { width: 100%; border-radius: 14px; background-color: rgba(0,0,0,.4); background-repeat: no-repeat; box-shadow: 0 12px 30px rgba(0,0,0,.5), inset 0 0 0 1px var(--si-line); }
+#StreamJellyPage .si-time { display: flex; align-items: center; gap: .9em; padding: 0 1.8em 1.4em; font-size: .82em; color: var(--si-muted); }
+#StreamJellyPage .si-time .si-track { flex: 1; }
+#StreamJellyPage .si-paused { color: var(--si-text); font-weight: 650; }
+#StreamJellyPage .si-body { display: grid; gap: 1em; padding: 0 1.8em 1.6em; }
+#StreamJellyPage .si-panel { border-radius: 24px; background: var(--si-glass-2); border: 1px solid var(--si-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); padding: 1.15em 1.4em 1.25em; min-width: 0; }
+#StreamJellyPage .si-panel > h3 { font-size: 1.08em; font-weight: 750; letter-spacing: -.01em; margin: 0 0 .7em; }
+
+/* summary */
+#StreamJellyPage .si-sum { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: .9em; align-items: start; padding: .95em 1.1em; border-radius: 18px; margin: 0 0 1em;
     background: color-mix(in srgb, currentColor 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
 #StreamJellyPage .si-sum-ic { width: 2.4em; height: 2.4em; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: currentColor; -webkit-text-fill-color: #0b0d10; }
-#StreamJellyPage .si-sum-t { color: var(--si-text); font-weight: 600; font-size: 1.02em; padding-top: .35em; }
-#StreamJellyPage .si-sum-live { display: flex; flex-wrap: wrap; gap: .4em .5em; margin-top: .6em; }
+#StreamJellyPage .si-sum-t { color: var(--si-text); font-weight: 650; font-size: 1.04em; padding-top: .35em; }
+#StreamJellyPage .si-sum-live { display: flex; flex-wrap: wrap; gap: .4em .5em; margin-top: .8em; }
 #StreamJellyPage .si-stat2 { font-size: .8em; color: var(--si-muted); padding: .25em .75em; border-radius: 999px; background: rgba(0,0,0,.22); border: 1px solid var(--si-line); white-space: nowrap; }
 #StreamJellyPage .si-stat2 b { color: var(--si-text); font-weight: 700; }
 #StreamJellyPage .si-stat2.warn b { color: var(--si-burn); }
 #StreamJellyPage .si-stat2.hw b { color: var(--si-hw); }
 #StreamJellyPage .si-sum-why { display: flex; flex-wrap: wrap; gap: .4em; align-items: center; margin-top: .55em; font-size: .85em; color: var(--si-muted); }
+#StreamJellyPage .si-reason { border-radius: 999px; padding: .25em .8em; background: rgba(240,162,74,.14); box-shadow: inset 0 0 0 1px rgba(240,162,74,.35); color: #ffd08a; }
+
+/* stream tiles */
 #StreamJellyPage .si-path { display: grid; gap: .6em; }
 #StreamJellyPage .si-trk { --c: var(--si-muted); display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 1em; padding: .9em 1.1em; border-radius: 18px; position: relative; overflow: hidden;
     background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent), rgba(255,255,255,.025) 55%); border: 1px solid var(--si-line); }
 #StreamJellyPage .si-trk::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
-#StreamJellyPage .si-trk.d-Direct { --c: var(--si-direct); }
-#StreamJellyPage .si-trk.d-Copy, #StreamJellyPage .si-trk.d-Separate { --c: var(--si-copy); }
-#StreamJellyPage .si-trk.d-Transcode { --c: var(--si-transcode); }
-#StreamJellyPage .si-trk.d-BurnIn { --c: var(--si-burn); }
+#StreamJellyPage .d-Direct { --c: var(--si-direct); }
+#StreamJellyPage .d-Copy, #StreamJellyPage .d-Separate { --c: var(--si-copy); }
+#StreamJellyPage .d-Transcode { --c: var(--si-transcode); }
+#StreamJellyPage .d-BurnIn { --c: var(--si-burn); }
 #StreamJellyPage .si-trk-ic { width: 2.6em; height: 2.6em; border-radius: 14px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
 #StreamJellyPage .si-trk-ic svg { width: 1.4em; height: 1.4em; }
 #StreamJellyPage .si-trk-main { min-width: 0; }
@@ -132,180 +176,93 @@
 #StreamJellyPage .si-spec-out { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); border-color: color-mix(in srgb, var(--c) 32%, transparent); }
 #StreamJellyPage .si-spec-lbl { font-size: .78em; color: var(--si-muted); margin-right: .2em; }
 #StreamJellyPage .si-flow { position: relative; width: 40px; height: 12px; flex: none; }
-#StreamJellyPage .si-flow::before { content: ""; position: absolute; left: 0; right: 4px; top: 50%; height: 2px; transform: translateY(-50%);
-    background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); opacity: .8; }
+#StreamJellyPage .si-flow::before { content: ""; position: absolute; left: 0; right: 4px; top: 50%; height: 2px; transform: translateY(-50%); background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); opacity: .8; }
 #StreamJellyPage .si-flow::after { content: ""; position: absolute; right: 1px; top: 50%; width: 7px; height: 7px; border-top: 2px solid var(--c); border-right: 2px solid var(--c); transform: translateY(-50%) rotate(45deg); }
 #StreamJellyPage .si-session.is-live .si-flow::before { animation: si-flow .9s linear infinite; }
-#StreamJellyPage .si-node { color: var(--c); border: 0; border-radius: 999px; padding: .2em .75em; font-size: .74em; font-weight: 750; white-space: nowrap; background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
 @keyframes si-flow { from { background-position: 0 0; } to { background-position: 10px 0; } }
-@media (prefers-reduced-motion: reduce) { #StreamJellyPage .si-session.is-live .si-flow::before { animation: none; } }
-
+#StreamJellyPage .si-node { color: var(--c); border-radius: 999px; padding: .2em .75em; font-size: .74em; font-weight: 750; white-space: nowrap; background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
 #StreamJellyPage .si-report { padding: .9em .2em 0; font-size: .82em; color: var(--si-muted); }
 #StreamJellyPage .si-report.stale { color: #ffd08a; }
-#StreamJellyPage .si-reasons { display: flex; flex-wrap: wrap; gap: .45em; align-items: center; padding: .8em 0 0; font-size: .85em; }
-#StreamJellyPage .si-reasons > span:first-child { color: var(--si-muted); margin-right: .2em; }
-#StreamJellyPage .si-reason { padding: .25em .7em; border-radius: 6px; background: rgba(255,178,63,.12); color: #ffd08a; }
 
-/* ---------- body: streams panel + live panel ---------- */
-#StreamJellyPage .si-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1em; padding: 0 1.6em 1.4em; }
-#StreamJellyPage .si-panel { border: 1px solid var(--si-line); border-radius: 12px; padding: 1em 1.2em 1.1em; background: rgba(255,255,255,.02); min-width: 0; }
-#StreamJellyPage .si-panel > h3 { font-size: .95em; font-weight: 650; margin: 0 0 .5em; }
-#StreamJellyPage .si-hlive { flex: none; align-self: center; display: flex; gap: 1em; align-items: center; padding: .7em .9em; border-radius: 12px; background: rgba(16,18,22,.62); border: 1px solid var(--si-line); backdrop-filter: blur(6px); }
-#StreamJellyPage .si-hlive { padding: .5em; }
-#StreamJellyPage .si-hlive .si-preview { width: 240px; }
-#StreamJellyPage .si-hlive .si-preview-cap { margin-top: .35em; }
-#StreamJellyPage .si-hlive .si-preview-none { max-width: 150px; text-align: left; }
-#StreamJellyPage .si-live { display: grid; grid-template-columns: auto auto; gap: 0; margin: 0; font-size: .8em; min-width: 210px; }
-#StreamJellyPage .si-live dt, #StreamJellyPage .si-live dd { padding: .28em 0; border-top: 1px solid var(--si-faint); }
-#StreamJellyPage .si-live dt { color: var(--si-muted); }
-#StreamJellyPage .si-live dd { padding-left: 1.4em; }
-#StreamJellyPage .si-live dt:first-of-type, #StreamJellyPage .si-live dt:first-of-type + dd { border-top: 0; }
-#StreamJellyPage .si-live dd { text-align: right; font-weight: 650; }
-#StreamJellyPage .si-live dd.hw { color: var(--si-hw); }
-#StreamJellyPage .si-live dd.warn { color: var(--si-burn); }
+/* performance charts: one row per metric */
+#StreamJellyPage .si-graphs { display: grid; gap: .5em; }
+#StreamJellyPage .si-graph { display: grid; grid-template-columns: minmax(9em, 14em) minmax(0, 1fr); gap: 1em; align-items: center; padding: .65em .9em; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid var(--si-faint); }
+#StreamJellyPage .si-graph-l { font-size: .82em; color: var(--si-muted); }
+#StreamJellyPage .si-graph-l b { display: block; font-size: 1.45em; color: var(--si-text); font-weight: 750; letter-spacing: -.02em; }
+#StreamJellyPage .si-graph-l b.warn { color: var(--si-burn); }
+#StreamJellyPage .si-graph svg { width: 100%; height: 52px; display: block; }
+#StreamJellyPage .si-graph-note { font-size: .82em; color: var(--si-muted); padding: .2em .1em; }
 
-/* ---------- details as tabs ---------- */
-#StreamJellyPage .si-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; padding: .9em 1.6em; border-top: 1px solid var(--si-line); }
-#StreamJellyPage .si-tabs-label { color: var(--si-muted); font-size: .85em; align-self: center; margin-right: .5em; }
-#StreamJellyPage .si-tab { background: none; border: 1px solid transparent; color: var(--si-muted); border-radius: 999px; padding: .35em .9em; font: inherit; font-size: .85em; cursor: pointer; }
-#StreamJellyPage .si-tab:hover { color: var(--si-text); background: rgba(255,255,255,.05); }
-#StreamJellyPage .si-tab[aria-selected="true"] { color: var(--si-text); background: rgba(255,255,255,.09); border-color: var(--si-line); }
-#StreamJellyPage .si-tabpanel { padding: 0 1.6em 1.5em; }
-#StreamJellyPage dl { display: grid; grid-template-columns: max-content 1fr; gap: .3em 1.1em; margin: 0; font-size: .88em; }
+/* tips */
+#StreamJellyPage .si-tips { display: grid; gap: .6em; }
+#StreamJellyPage .si-tip { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: .9em; padding: .9em 1.1em; border-radius: 18px; background: rgba(63,224,247,.08); border: 1px solid rgba(63,224,247,.28); }
+#StreamJellyPage .si-tip-ic { width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--si-accent); color: var(--si-accent-ink); display: grid; place-items: center; font-weight: 800; }
+#StreamJellyPage .si-tip b { display: block; margin-bottom: .15em; }
+#StreamJellyPage .si-tip span { color: #d3d8de; font-size: .92em; }
+
+/* detail tabs */
+#StreamJellyPage .si-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; padding: 1em 1.8em; border-top: 1px solid var(--si-line); }
+#StreamJellyPage .si-tabs-label { color: var(--si-muted); font-size: .85em; margin-right: .5em; }
+#StreamJellyPage .si-tab { background: none; border: 1px solid transparent; color: var(--si-muted); border-radius: 999px; padding: .45em 1.05em; font: inherit; font-weight: 600; font-size: .85em; cursor: pointer; transition: background .25s var(--si-ease), color .25s var(--si-ease); }
+#StreamJellyPage .si-tab:hover { color: var(--si-text); background: rgba(255,255,255,.08); }
+#StreamJellyPage .si-tab[aria-selected="true"] { background: #fff; color: #000; border-color: #fff; }
+#StreamJellyPage .si-tabpanel { padding: 0 1.8em 1.8em; }
+#StreamJellyPage dl { display: grid; grid-template-columns: max-content 1fr; gap: .35em 1.2em; margin: 0; font-size: .9em; }
 #StreamJellyPage dt { color: var(--si-muted); }
 #StreamJellyPage dd { margin: 0; word-break: break-word; }
-#StreamJellyPage .si-table-wrap { overflow-x: auto; }
-#StreamJellyPage table { width: 100%; border-collapse: collapse; font-size: .85em; }
-#StreamJellyPage th { text-align: left; font-weight: 600; color: var(--si-muted); padding: .4em .7em; border-bottom: 1px solid var(--si-line); }
-#StreamJellyPage td { padding: .5em .7em; border-bottom: 1px solid var(--si-faint); vertical-align: top; }
-#StreamJellyPage tr.on td { background: rgba(0,164,220,.08); }
-#StreamJellyPage tr.on td:first-child { box-shadow: inset 3px 0 var(--si-brand); }
-#StreamJellyPage tr.off td { color: var(--si-muted); }
-#StreamJellyPage .si-sgroups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2em; }
-#StreamJellyPage .si-sgroup h4 { margin: 0 0 .5em; font-size: .9em; font-weight: 650; }
+#StreamJellyPage .si-sgroups { display: grid; gap: 1.2em; }
+#StreamJellyPage .si-sgroup h4 { margin: 0 0 .5em; font-size: .92em; font-weight: 700; }
 #StreamJellyPage .si-sgroup h4 span { color: var(--si-muted); font-weight: 400; }
-#StreamJellyPage .si-srow { display: grid; grid-template-columns: 2.2em 1fr; gap: .2em .6em; padding: .6em .7em; border-radius: 8px; margin-bottom: .35em; background: rgba(255,255,255,.025); border: 1px solid transparent; }
-#StreamJellyPage .si-srow.on { background: rgba(0,164,220,.09); border-color: rgba(0,164,220,.35); }
+#StreamJellyPage .si-srow { display: grid; grid-template-columns: 2.2em 1fr; gap: .2em .6em; padding: .65em .8em; border-radius: 16px; margin-bottom: .4em; background: rgba(255,255,255,.04); border: 1px solid var(--si-line); }
+#StreamJellyPage .si-srow.on { background: rgba(63,224,247,.08); border-color: rgba(63,224,247,.38); }
 #StreamJellyPage .si-srow.off { opacity: .62; }
 #StreamJellyPage .si-sidx { color: var(--si-muted); font-size: .85em; padding-top: .1em; }
 #StreamJellyPage .si-sline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .6em; }
 #StreamJellyPage .si-sname { font-weight: 650; }
-#StreamJellyPage .si-slang { font-size: .78em; padding: .1em .5em; border-radius: 4px; background: rgba(255,255,255,.08); text-transform: lowercase; }
+#StreamJellyPage .si-slang { font-size: .78em; padding: .1em .6em; border-radius: 999px; background: rgba(255,255,255,.08); text-transform: lowercase; }
 #StreamJellyPage .si-stitle { color: var(--si-muted); font-size: .88em; }
-#StreamJellyPage .si-inuse { margin-left: auto; font-size: .72em; font-weight: 700; color: var(--si-brand); border: 1.5px solid currentColor; border-radius: 999px; padding: .1em .55em; }
+#StreamJellyPage .si-inuse { margin-left: auto; font-size: .72em; font-weight: 700; border-radius: 999px; background: var(--si-accent); color: var(--si-accent-ink); padding: .15em .7em; }
 #StreamJellyPage .si-sfeat { grid-column: 2; font-size: .8em; color: #b8bec6; }
 #StreamJellyPage .si-cmd { position: relative; }
-#StreamJellyPage .si-cmd pre { margin: 0; white-space: pre-wrap; word-break: break-all; font-size: .76em; line-height: 1.55; background: rgba(0,0,0,.35); padding: 2.6em 1.1em 1em; border-radius: 8px; max-height: 280px; overflow: auto; color: #c9d1d9; }
-#StreamJellyPage .si-cmd pre .opt { color: #7fc8ff; }
-#StreamJellyPage .si-copy { position: absolute; top: .5em; right: .6em; background: rgba(255,255,255,.08); color: var(--si-text); border: 0; border-radius: 6px; padding: .3em .7em; font: inherit; font-size: .75em; cursor: pointer; }
+#StreamJellyPage .si-cmd pre { margin: 0; white-space: pre-wrap; word-break: break-all; font-size: .76em; line-height: 1.55; background: rgba(0,0,0,.4); padding: 2.6em 1.1em 1em; border-radius: 16px; border: 1px solid var(--si-line); max-height: 320px; overflow: auto; color: #c9d1d9; }
+#StreamJellyPage .si-cmd pre .opt { color: #7fe9fb; }
+#StreamJellyPage .si-copy { position: absolute; top: .55em; right: .7em; background: rgba(255,255,255,.1); color: var(--si-text); border: 1px solid var(--si-line); border-radius: 999px; padding: .3em .85em; font: inherit; font-size: .75em; cursor: pointer; }
 
-#StreamJellyPage .si-empty { text-align: center; padding: 5em 1em; color: var(--si-muted); }
-#StreamJellyPage .si-empty b { display: block; color: var(--si-text); font-size: 1.2em; margin-bottom: .4em; }
-#StreamJellyPage .si-error { padding: 1em 1.2em; border-radius: 10px; background: rgba(255,111,97,.12); color: #ffb3aa; margin-bottom: 1.5em; }
-#StreamJellyPage button:focus-visible, #StreamJellyPage summary:focus-visible, #StreamJellyPage .si-card:focus-visible, #StreamJellyPage input:focus-visible { outline: 2px solid var(--si-brand); outline-offset: 2px; }
+/* ---------- settings page ---------- */
+#StreamJellyPage .si-settings { border-radius: 28px; padding: .6em 1.6em; max-width: 760px; }
+#StreamJellyPage .si-set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1em; align-items: center; padding: 1em 0; border-top: 1px solid var(--si-faint); cursor: pointer; }
+#StreamJellyPage .si-set:first-child { border-top: 0; }
+#StreamJellyPage .si-set b { display: block; font-weight: 650; }
+#StreamJellyPage .si-set small { display: block; color: var(--si-muted); font-size: .84em; margin-top: .15em; }
+#StreamJellyPage .si-set input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 2.6em; height: 1.5em; margin: 0; border-radius: 999px; background: rgba(255,255,255,.16); position: relative; cursor: pointer; transition: background .25s var(--si-ease); }
+#StreamJellyPage .si-set input[type=checkbox]::after { content: ""; position: absolute; top: .15em; left: .15em; width: 1.2em; height: 1.2em; border-radius: 50%; background: #fff; transition: transform .25s var(--si-ease); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+#StreamJellyPage .si-set input[type=checkbox]:checked { background: var(--si-focus); }
+#StreamJellyPage .si-set input[type=checkbox]:checked::after { transform: translateX(1.1em); }
+#StreamJellyPage .si-set input[type=number] { width: 5em; border-radius: 999px; text-align: center; background: rgba(255,255,255,.08); border: 1px solid var(--si-line); color: var(--si-text); padding: .35em .5em; font: inherit; }
+#StreamJellyPage .si-set-actions { display: flex; justify-content: flex-end; gap: .6em; padding: 1em 0 .9em; border-top: 1px solid var(--si-faint); }
+#StreamJellyPage .si-save { border: 0; border-radius: 999px; background: var(--si-focus); color: #fff; font: inherit; font-weight: 650; padding: .6em 1.6em; cursor: pointer; }
 
-/* ================= SeeJelly look: glass panels on a soft violet / cyan glow ================= */
-#StreamJellyPage .si { position: relative; isolation: isolate; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-#StreamJellyPage .si-glow { position: absolute; inset: -2em 0 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: 0 0 40px 40px; }
-#StreamJellyPage .si-glow::before { content: ""; position: absolute; inset: -20%;
-    background:
-        radial-gradient(38% 30% at 12% 6%, rgba(139,63,240,.38), transparent 70%),
-        radial-gradient(34% 28% at 92% 14%, rgba(63,224,247,.20), transparent 70%),
-        radial-gradient(40% 34% at 55% 70%, rgba(31,124,240,.22), transparent 70%);
-    animation: si-drift 40s ease-in-out infinite alternate; }
-@keyframes si-drift { to { transform: translate(3%, 2%) scale(1.06); } }
+#StreamJellyPage button:focus-visible, #StreamJellyPage .si-card:focus-visible, #StreamJellyPage input:focus-visible { outline: 2px solid var(--si-accent); outline-offset: 3px; }
 
-/* page header */
-#StreamJellyPage .si-brand { display: flex; align-items: center; gap: .55em; }
-#StreamJellyPage .si-brand svg { width: 2.6em; height: 2.6em; flex: none; filter: drop-shadow(0 6px 18px rgba(139,63,240,.45)); }
-#StreamJellyPage .si-bar h1 { font-size: 2.1em; font-weight: 800; letter-spacing: -.035em; background: var(--si-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#StreamJellyPage .si-totals { gap: .6em; }
-#StreamJellyPage .si-total { padding: .55em 1.1em .6em; border-radius: 18px; background: var(--si-surface); border: 1px solid var(--si-line); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-#StreamJellyPage .si-total b { font-weight: 750; letter-spacing: -.02em; }
-#StreamJellyPage .si-gear { border-radius: 999px; padding: .55em 1.1em; background: rgba(255,255,255,.08); border-color: var(--si-line); color: var(--si-text); font-weight: 600; transition: background .25s var(--si-ease); }
-#StreamJellyPage .si-gear:hover { background: rgba(255,255,255,.14); }
-#StreamJellyPage .si-gear[aria-expanded="true"] { background: #fff; color: #000; border-color: #fff; }
-
-/* settings */
-#StreamJellyPage .si-settings { border-radius: 22px; padding: 1.1em 1.4em; margin: -1em 0 2em; background: var(--si-surface); border-color: var(--si-line); backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 50px rgba(0,0,0,.3); }
-#StreamJellyPage .si-settings label { color: var(--si-text); gap: .6em; cursor: pointer; }
-#StreamJellyPage .si-settings input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 2.4em; height: 1.4em; margin: 0; border-radius: 999px; background: rgba(255,255,255,.16); position: relative; cursor: pointer; transition: background .25s var(--si-ease); flex: none; }
-#StreamJellyPage .si-settings input[type=checkbox]::after { content: ""; position: absolute; top: .15em; left: .15em; width: 1.1em; height: 1.1em; border-radius: 50%; background: #fff; transition: transform .25s var(--si-ease); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-#StreamJellyPage .si-settings input[type=checkbox]:checked { background: var(--si-focus); }
-#StreamJellyPage .si-settings input[type=checkbox]:checked::after { transform: translateX(1em); }
-#StreamJellyPage .si-settings input[type=number] { border-radius: 999px; text-align: center; background: rgba(255,255,255,.08); }
-#StreamJellyPage .si-settings .si-save { border-radius: 999px; background: var(--si-focus); padding: .55em 1.4em; }
-
-/* collapsed cards */
-#StreamJellyPage .si-card { border-radius: 22px; padding: .9em; background: var(--si-surface); border-color: var(--si-line); backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 44px rgba(0,0,0,.28); position: relative; overflow: hidden;
-    transition: transform .35s var(--si-ease), box-shadow .35s var(--si-ease), border-color .35s var(--si-ease); }
-#StreamJellyPage .si-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s var(--si-ease);
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 48%, transparent 66%); }
-#StreamJellyPage .si-card:hover, #StreamJellyPage .si-card:focus-visible { transform: translateY(-3px) scale(1.01); border-color: var(--si-line-hi); background: var(--si-surface); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 26px 60px rgba(0,0,0,.4); }
-#StreamJellyPage .si-card:hover::after, #StreamJellyPage .si-card:focus-visible::after { opacity: 1; }
-#StreamJellyPage .si-card-cover { border-radius: 12px; }
-#StreamJellyPage .si-card-mode, #StreamJellyPage .si-mode-name { border: 0; background: color-mix(in srgb, currentColor 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
-#StreamJellyPage .si-track { background: rgba(255,255,255,.12); }
-#StreamJellyPage .si-track b { background: var(--si-gradient); background-size: 100vw 100%; }
-#StreamJellyPage .si-card.is-paused .si-track b { background: var(--si-dim); }
-
-/* expanded session */
-#StreamJellyPage .si-session { border-radius: 28px; background: var(--si-surface); border-color: var(--si-line); backdrop-filter: blur(30px) saturate(1.5); -webkit-backdrop-filter: blur(30px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.35); }
-#StreamJellyPage .si-hero-bg { opacity: .5; }
-#StreamJellyPage .si-hero-bg::after { background: linear-gradient(90deg, rgba(14,16,20,.94) 0%, rgba(14,16,20,.7) 45%, rgba(14,16,20,.35) 100%), linear-gradient(0deg, rgba(22,26,30,1) 0%, rgba(22,26,30,0) 65%); }
-#StreamJellyPage .si-poster { border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
-#StreamJellyPage .si-name { font-size: 1.75em; font-weight: 800; letter-spacing: -.03em; }
-#StreamJellyPage .si-chip { background: rgba(255,255,255,.10); border: 1px solid var(--si-line); color: var(--si-text); }
-#StreamJellyPage .si-collapse { background: rgba(255,255,255,.10); border: 1px solid var(--si-line); font-weight: 600; transition: background .25s var(--si-ease); }
-#StreamJellyPage .si-collapse:hover { background: #fff; color: #000; }
-#StreamJellyPage .si-hlive { border-radius: 20px; background: rgba(12,14,18,.55); border-color: var(--si-line); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-#StreamJellyPage .si-preview-img { border-radius: 12px; }
-#StreamJellyPage .si-panel { border-radius: 22px; background: var(--si-surface-2); border-color: var(--si-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); padding: 1.1em 1.4em 1.2em; }
-#StreamJellyPage .si-panel > h3 { font-size: 1.05em; font-weight: 750; letter-spacing: -.01em; }
-#StreamJellyPage .si-reason { border-radius: 999px; padding: .25em .8em; background: rgba(240,162,74,.14); box-shadow: inset 0 0 0 1px rgba(240,162,74,.35); }
-
-/* details tabs: pill navigation */
-#StreamJellyPage .si-tabs { border-top-color: var(--si-line); }
-#StreamJellyPage .si-tab { font-weight: 600; padding: .45em 1.05em; transition: background .25s var(--si-ease), color .25s var(--si-ease); }
-#StreamJellyPage .si-tab:hover { background: rgba(255,255,255,.08); }
-#StreamJellyPage .si-tab[aria-selected="true"] { background: #fff; color: #000; border-color: #fff; }
-
-/* all streams */
-#StreamJellyPage .si-srow { border-radius: 16px; background: rgba(255,255,255,.04); border-color: var(--si-line); }
-#StreamJellyPage .si-srow.on { background: rgba(63,224,247,.08); border-color: rgba(63,224,247,.38); }
-#StreamJellyPage .si-slang { border-radius: 999px; padding: .1em .6em; }
-#StreamJellyPage .si-inuse { border: 0; background: var(--si-accent); color: var(--si-accent-ink); padding: .15em .7em; }
-#StreamJellyPage .si-cmd pre { border-radius: 16px; border: 1px solid var(--si-line); background: rgba(0,0,0,.4); }
-#StreamJellyPage .si-copy { border-radius: 999px; }
-#StreamJellyPage tr.on td:first-child { box-shadow: inset 3px 0 var(--si-accent); }
-#StreamJellyPage .si-empty { border-radius: 28px; background: var(--si-surface); border: 1px solid var(--si-line); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); }
-#StreamJellyPage .si-error { border-radius: 20px; }
-#StreamJellyPage button:focus-visible, #StreamJellyPage summary:focus-visible, #StreamJellyPage .si-card:focus-visible, #StreamJellyPage input:focus-visible { outline: 2px solid var(--si-accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-    #StreamJellyPage .si-glow::before { animation: none; }
-    #StreamJellyPage .si-card, #StreamJellyPage .si-card::after { transition: none; }
-    #StreamJellyPage .si-card:hover, #StreamJellyPage .si-card:focus-visible { transform: none; }
-}
-
-@media (max-width: 1100px) {
-    #StreamJellyPage .si-hero { flex-wrap: wrap; }
-    #StreamJellyPage .si-hlive { order: 3; }
-}
 @media (max-width: 760px) {
     #StreamJellyPage .si { padding: 1em .8em 3em; }
     #StreamJellyPage .si-totals { margin-left: 0; }
-    #StreamJellyPage .si-hero { flex-wrap: wrap; padding: 1.2em; }
-    #StreamJellyPage .si-poster { width: 64px; }
-    #StreamJellyPage .si-hlive { width: 100%; flex-wrap: wrap; }
-    #StreamJellyPage .si-hlive .si-preview { width: 100%; max-width: 320px; }
-    #StreamJellyPage .si-live { width: 100%; grid-template-columns: 1fr auto; }
-    #StreamJellyPage .si-mode { text-align: left; width: 100%; }
+    #StreamJellyPage .si-hero { padding: 1.4em 1.2em 1.2em; min-height: 0; }
+    #StreamJellyPage .si-poster { width: 76px; }
+    #StreamJellyPage .si-name { font-size: 1.5em; }
+    #StreamJellyPage .si-hero-side { align-items: flex-start; margin-left: 0; width: 100%; }
+    #StreamJellyPage .si-preview { width: 100%; max-width: 360px; }
     #StreamJellyPage .si-time, #StreamJellyPage .si-tabs, #StreamJellyPage .si-tabpanel { padding-left: 1.2em; padding-right: 1.2em; }
     #StreamJellyPage .si-body { padding: 0 1.2em 1.2em; }
-    #StreamJellyPage .si-actions { justify-content: flex-start; }
     #StreamJellyPage .si-trk { grid-template-columns: 1fr; gap: .6em; }
     #StreamJellyPage .si-trk-ic { width: 2.2em; height: 2.2em; }
+    #StreamJellyPage .si-graph { grid-template-columns: 1fr; gap: .3em; }
+    #StreamJellyPage .si-settings { padding: .4em 1.1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #StreamJellyPage .si-glow::before, #StreamJellyPage .si-empty svg, #StreamJellyPage .si-session.is-live .si-flow::before, #StreamJellyPage .si-session.just-opened { animation: none; }
+    #StreamJellyPage .si-card, #StreamJellyPage .si-card::after { transition: none; }
+    #StreamJellyPage .si-card:hover, #StreamJellyPage .si-card:focus-visible { transform: none; }
 }
 </style>
 
@@ -319,20 +276,28 @@
             <div class="si-sub" id="siStatus" data-i18n="loading">Loading…</div>
         </div>
         <div class="si-totals" id="siTotals"></div>
-        <button type="button" class="si-gear" id="siGear" aria-expanded="false" aria-controls="siSettings" data-i18n="settings">Settings</button>
     </header>
 
-    <div class="si-settings" id="siSettings">
-        <label><input type="checkbox" id="siAuto" checked> <span data-i18n="auto_refresh">Auto refresh</span></label>
-        <label><span data-i18n="interval">Every</span> <input type="number" id="siInterval" min="1" max="60" value="3"> <span data-i18n="sec">s</span></label>
-        <label><input type="checkbox" id="siShowPaths"> <span data-i18n="show_paths">Show file paths</span></label>
-        <label><input type="checkbox" id="siShowCmd"> <span data-i18n="show_cmd">Show ffmpeg command</span></label>
-        <label><input type="checkbox" id="siShowPreview"> <span data-i18n="show_preview">Show approximate preview</span></label>
-        <button type="button" class="si-save" id="siSave" data-i18n="save">Save</button>
-    </div>
+    <nav class="si-nav" role="tablist">
+        <button type="button" role="tab" data-page="live" aria-selected="true" data-i18n="nav_live">Live</button>
+        <button type="button" role="tab" data-page="settings" aria-selected="false" data-i18n="settings">Settings</button>
+    </nav>
 
-    <div id="siError"></div>
-    <div id="siSessions"></div>
+    <section id="siPageLive">
+        <div id="siError"></div>
+        <div id="siSessions"></div>
+    </section>
+
+    <section id="siPageSettings" hidden>
+        <div class="si-settings">
+            <label class="si-set"><span><b data-i18n="auto_refresh">Auto refresh</b><small data-i18n="auto_refresh_h"></small></span><input type="checkbox" id="siAuto" checked></label>
+            <label class="si-set"><span><b data-i18n="interval_l">Refresh interval</b><small data-i18n="interval_h"></small></span><input type="number" id="siInterval" min="1" max="60" value="3"></label>
+            <label class="si-set"><span><b data-i18n="show_paths">Show file paths</b><small data-i18n="show_paths_h"></small></span><input type="checkbox" id="siShowPaths"></label>
+            <label class="si-set"><span><b data-i18n="show_cmd">Show ffmpeg command</b><small data-i18n="show_cmd_h"></small></span><input type="checkbox" id="siShowCmd"></label>
+            <label class="si-set"><span><b data-i18n="show_preview">Show approximate preview</b><small data-i18n="show_preview_h"></small></span><input type="checkbox" id="siShowPreview"></label>
+            <div class="si-set-actions"><button type="button" class="si-save" id="siSave" data-i18n="save">Save</button></div>
+        </div>
+    </section>
 </div>
 </div>
 
@@ -343,11 +308,15 @@
     var timer = null;
     var prevBytes = {};
     var rates = {};
-    var openState = {};
-    var expanded = {};
     var tabState = {};
     var justOpened = null;
     var lastList = [];
+    var lastData = null;
+    var currentPage = 'live';
+    var detailId = null;        // session shown on the detail page
+    var hist = {};              // sessionId -> [{rate, speed, ahead, cpu, mem}]
+    var serverHist = [];        // [{cpu}]
+    var HIST_MAX = 120;
 
     /* ---------- language: follows the Jellyfin UI language (Hungarian, otherwise English) ---------- */
     var LANG = (function () {
@@ -357,6 +326,25 @@
     var DEC = LANG === 'hu' ? ',' : '.';
     var I18N = {
         en: {
+            nav_live: 'Live', back: 'Back', interval_l: 'Refresh interval',
+            auto_refresh_h: 'Reload the live data by itself.', interval_h: 'How often, in seconds (1–60).',
+            show_paths_h: 'File and folder paths of the source and the transcode output.', show_cmd_h: 'The full ffmpeg command line in the details.',
+            show_preview_h: 'A picture of the playback position from the trickplay images. Needs trickplay images for the video.',
+            ended_title: 'This playback has ended', ended_text: 'The client stopped playing it.',
+            perf_h: 'Performance', perf_wait: 'Collecting data… the charts fill up over the next refreshes.',
+            g_rate: 'Bandwidth to the client', g_speed: 'Encoding speed', g_ahead: 'Transcoded ahead', g_cpu: 'ffmpeg CPU', g_mem: 'ffmpeg memory',
+            srv_cpu: 'server CPU', srv_mem: 'memory', of_cores: '{n} cores',
+            tips_h: 'Tips',
+            tip_ContainerNotSupported: ['The client cannot play the {c} container', 'This is a cheap remux, the picture and sound do not change. If you want to avoid it, remux the file into MP4 (e.g. with ffmpeg -c copy).'],
+            tip_VideoCodecNotSupported: ['The client cannot decode {v} video', 'Play it on a client that can (HEVC and AV1 need newer hardware), or keep an H.264 version of the file.'],
+            tip_AudioCodecNotSupported: ['The client cannot play {a} audio', 'Add an AC-3 or AAC audio track to the file, or pick such a track while playing if there is one.'],
+            tip_SubtitleCodecNotSupported: ['{s} subtitles have to be burned in', 'Picture-based subtitles (PGS, VobSub) force a full video transcode. A text subtitle (SRT) of the same language avoids it.'],
+            tip_bitrate: ['A bitrate limit is lower than the file', 'Raise the limit in the client\'s playback settings, or for remote viewers in Dashboard → Users → the user → Internet streaming bitrate limit.'],
+            tip_VideoRangeTypeNotSupported: ['The client cannot show {r}', 'The server converts HDR to SDR (tone mapping), which is heavy. A client and TV that support {r} play it directly.'],
+            tip_profile: ['The client\'s hardware cannot handle this video', 'Profile, level or bit depth (e.g. 10-bit) is beyond the client. An H.264 8-bit version plays directly almost everywhere.'],
+            tip_AudioChannelsNotSupported: ['Too many audio channels for the client', 'Pick a stereo track if the file has one, or set the client to downmix.'],
+            tip_slow: ['Encoding barely keeps up', 'Playback may stutter. Turn on hardware acceleration in Dashboard → Playback → Transcoding if it is off, or lower the quality on the client.'],
+            tip_cpu: ['Transcoding runs on the CPU', 'Hardware acceleration (e.g. Intel QSV or VAAPI) would take the load off the processor: Dashboard → Playback → Transcoding.'],
             loading: 'Loading…', settings: 'Settings', auto_refresh: 'Auto refresh', interval: 'Every', sec: 's', min: 'min',
             show_paths: 'Show file paths', show_cmd: 'Show ffmpeg command', show_preview: 'Show approximate preview',
             preview_cap: '≈ {t}, approximate preview', no_trickplay: 'No preview: this video has no trickplay images.', save: 'Save', saved: 'Saved',
@@ -407,6 +395,25 @@
             }
         },
         hu: {
+            nav_live: 'Élő', back: 'Vissza', interval_l: 'Frissítési gyakoriság',
+            auto_refresh_h: 'Az élő adatok maguktól frissülnek.', interval_h: 'Milyen gyakran, másodpercben (1–60).',
+            show_paths_h: 'A forrás és az átkódolás kimenetének fájl- és mappaútvonalai.', show_cmd_h: 'A teljes ffmpeg parancssor a részletekben.',
+            show_preview_h: 'Kép a lejátszás helyéről a trickplay képekből. A videóhoz trickplay képek kellenek.',
+            ended_title: 'Ez a lejátszás véget ért', ended_text: 'A kliens befejezte a lejátszást.',
+            perf_h: 'Teljesítmény', perf_wait: 'Adatgyűjtés… a grafikonok a következő frissítésekkel telnek meg.',
+            g_rate: 'Sávszélesség a kliens felé', g_speed: 'Kódolási sebesség', g_ahead: 'Előre átkódolva', g_cpu: 'ffmpeg CPU', g_mem: 'ffmpeg memória',
+            srv_cpu: 'szerver CPU', srv_mem: 'memória', of_cores: '{n} mag',
+            tips_h: 'Tippek',
+            tip_ContainerNotSupported: ['A kliens nem tudja lejátszani a(z) {c} konténert', 'Ez olcsó remux, a kép és a hang nem változik. Ha el akarod kerülni, remuxold a fájlt MP4-be (pl. ffmpeg -c copy).'],
+            tip_VideoCodecNotSupported: ['A kliens nem tudja dekódolni a(z) {v} videót', 'Játszd le olyan kliensen, ami tudja (a HEVC-hez és az AV1-hez újabb hardver kell), vagy tarts meg a fájlból egy H.264 változatot.'],
+            tip_AudioCodecNotSupported: ['A kliens nem tudja lejátszani a(z) {a} hangot', 'Adj a fájlhoz AC-3 vagy AAC hangsávot, vagy válassz ilyet lejátszás közben, ha van.'],
+            tip_SubtitleCodecNotSupported: ['A(z) {s} feliratot be kell égetni', 'A képalapú feliratok (PGS, VobSub) miatt az egész videót újra kell kódolni. Egy azonos nyelvű szöveges felirat (SRT) ezt elkerüli.'],
+            tip_bitrate: ['Egy bitráta-korlát alacsonyabb a fájlénál', 'Emeld a korlátot a kliens lejátszási beállításaiban, távoli nézőknél pedig a Vezérlőpult → Felhasználók → a felhasználó → Internetes streaming bitráta korlát mezőben.'],
+            tip_VideoRangeTypeNotSupported: ['A kliens nem tudja megjeleníteni a(z) {r} képet', 'A szerver HDR-ből SDR-t számol (tone mapping), ami megterhelő. Egy {r}-t támogató kliens és tévé közvetlenül lejátssza.'],
+            tip_profile: ['A kliens hardvere nem bírja ezt a videót', 'A profil, a level vagy a bitmélység (pl. 10 bit) meghaladja a klienst. Egy H.264 8 bites változat szinte mindenhol közvetlenül megy.'],
+            tip_AudioChannelsNotSupported: ['Túl sok hangcsatorna a kliensnek', 'Válassz sztereó hangsávot, ha van, vagy állítsd a klienst lekeverésre.'],
+            tip_slow: ['A kódolás alig bírja a tempót', 'A lejátszás akadhat. Kapcsold be a hardveres gyorsítást a Vezérlőpult → Lejátszás → Átkódolás menüben, ha ki van kapcsolva, vagy csökkentsd a minőséget a kliensen.'],
+            tip_cpu: ['Az átkódolás a processzoron fut', 'Hardveres gyorsítással (pl. Intel QSV vagy VAAPI) a processzor tehermentesülne: Vezérlőpult → Lejátszás → Átkódolás.'],
             loading: 'Betöltés…', settings: 'Beállítások', auto_refresh: 'Automatikus frissítés', interval: 'Gyakoriság', sec: 'mp', min: 'perc',
             show_paths: 'Fájlútvonalak mutatása', show_cmd: 'ffmpeg parancs mutatása', show_preview: 'Megközelítő előnézet mutatása',
             preview_cap: '≈ {t}, megközelítő előnézet', no_trickplay: 'Nincs előnézet: ehhez a videóhoz nincsenek trickplay képek.', save: 'Mentés', saved: 'Mentve',
@@ -467,36 +474,160 @@
     }
     function episode(s) { return t('episode', { s: s.seasonNumber, e: s.episodeNumber }); }
 
+    var JELLY = null; // the jellyfish of the page header, reused on the empty page
     function card(s) {
         var pct = s.runTimeTicks ? Math.min(100, 100 * (s.positionTicks || 0) / s.runTimeTicks) : 0;
-        var sub = s.seriesName ? s.seriesName + ', ' + episode(s) : (s.productionYear || '');
+        var sub = s.seriesName ? s.seriesName + '  ·  ' + episode(s) : (s.productionYear || '');
         var mode = (s.output || {}).mode || 'Unknown';
-        var cover = s.posterItemId ? ApiClient.getUrl('Items/' + s.posterItemId + '/Images/Primary', { maxHeight: 220, quality: 85 }) : '';
-        return '<div class="si-card' + (s.isPaused ? ' is-paused' : '') + '" role="button" tabindex="0" aria-expanded="false" data-toggle="' + esc(s.sessionId) + '" title="' + esc(t('open_details')) + '">'
-            + '<div class="si-card-cover"' + (cover ? ' style="background-image:url(\'' + cover + '\')"' : '') + '></div>'
-            + '<div class="si-card-main">'
-            + '<div class="si-card-top"><div>'
+        var img = s.backdropItemId ? ApiClient.getUrl('Items/' + s.backdropItemId + '/Images/Backdrop', { maxWidth: 720, quality: 75 }) : '';
+        return '<div class="si-card' + (img ? '' : ' si-card-noimg') + (s.isPaused ? ' is-paused' : '') + '" role="button" tabindex="0" data-open="' + esc(s.sessionId) + '" title="' + esc(t('open_details')) + '"'
+            + (img ? ' style="background-image:url(\'' + img + '\')"' : '') + '>'
+            + '<div class="si-card-top"><span class="si-badge m-' + esc(mode) + '">' + esc(modeName[mode] || mode) + '</span>'
+            + (s.isPaused ? '<span class="si-pause">' + esc(t('paused')) + '</span>' : '') + '</div>'
+            + '<div class="si-card-body">'
             + (sub ? '<div class="si-card-sub">' + esc(sub) + '</div>' : '')
-            + '<div class="si-card-title">' + esc(s.itemName) + '</div></div>'
-            + '<span class="si-card-mode m-' + esc(mode) + '">' + esc(modeName[mode] || mode) + '</span></div>'
-            + '<div class="si-card-who">' + (s.userName ? '<span>' + esc(s.userName) + '</span>' : '') + '<span>' + esc(join([s.client, s.deviceName], ', ')) + '</span></div>'
-            + '<div class="si-card-progress"><div class="si-track"><b style="width:' + pct.toFixed(1) + '%"></b></div>'
-            + '<div class="t"><span>' + clock(s.positionTicks) + '</span><span>' + clock(s.runTimeTicks) + '</span></div></div>'
+            + '<div class="si-card-title">' + esc(s.itemName) + '</div>'
+            + '<div class="si-card-who">' + esc(join([s.userName, s.client, s.deviceName])) + '</div>'
+            + '<div class="si-track"><b style="width:' + pct.toFixed(1) + '%"></b></div>'
+            + '<div class="si-card-time"><span>' + clock(s.positionTicks) + '</span><span>' + clock(s.runTimeTicks) + '</span></div>'
             + '</div></div>';
     }
+    var BACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     function render() {
-        page.querySelector('#siSessions').innerHTML = lastList.length
-            ? lastList.map(function (s) { return expanded[s.sessionId] ? session(s) : card(s); }).join('')
-            : '<div class="si-empty" style="grid-column:1/-1"><b>' + esc(t('empty_title')) + '</b>' + esc(t('empty_text')) + '</div>';
+        var box = page.querySelector('#siSessions');
+        if (detailId) {
+            var s = lastList.filter(function (x) { return x.sessionId === detailId; })[0];
+            box.innerHTML = '<button type="button" class="si-back" data-back="1">' + BACK_ICON + esc(t('back')) + '</button>'
+                + (s ? session(s)
+                     : '<div class="si-empty">' + (JELLY || '') + '<b>' + esc(t('ended_title')) + '</b>' + esc(t('ended_text')) + '</div>');
+        } else {
+            box.innerHTML = lastList.length
+                ? '<div class="si-shelf">' + lastList.map(card).join('') + '</div>'
+                : '<div class="si-empty">' + (JELLY || '') + '<b>' + esc(t('empty_title')) + '</b>' + esc(t('empty_text')) + '</div>';
+        }
         justOpened = null;
     }
-    function toggle(id) {
-        remember();
-        expanded[id] = !expanded[id];
-        justOpened = expanded[id] ? id : null;
+    function openDetail(id) {
+        detailId = id;
+        justOpened = id;
         render();
-        var el = page.querySelector('[data-toggle="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
-        if (el) el.focus({ preventScroll: !expanded[id] });
+        var back = page.querySelector('.si-back');
+        if (back) back.focus({ preventScroll: true });
+        page.querySelector('.si').scrollIntoView({ block: 'start' });
+    }
+    function closeDetail() {
+        var id = detailId;
+        detailId = null;
+        render();
+        var el = page.querySelector('.si-card[data-open="' + (window.CSS && CSS.escape ? CSS.escape(id || '') : id) + '"]');
+        if (el) el.focus();
+    }
+    function showPage(name) {
+        currentPage = name;
+        page.querySelectorAll('.si-nav [data-page]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-page') === name)); });
+        page.querySelector('#siPageLive').hidden = name !== 'live';
+        page.querySelector('#siPageSettings').hidden = name !== 'settings';
+    }
+
+    /* ---------- history and charts ---------- */
+    function remember(list, data) {
+        var seen = {};
+        list.forEach(function (s) {
+            seen[s.sessionId] = true;
+            var job = s.jobs && s.jobs[0];
+            var vSrc = active(s.source, 'Video');
+            var h = hist[s.sessionId] || (hist[s.sessionId] = []);
+            h.push({
+                rate: job ? rates[job.id || s.sessionId] || null : null,
+                speed: job && job.framerate && vSrc && vSrc.frameRate ? job.framerate / vSrc.frameRate : null,
+                ahead: job && job.transcodingPositionTicks ? Math.max(0, (job.transcodingPositionTicks - (s.positionTicks || 0)) / 1e7) : null,
+                cpu: job && job.cpuPercent !== undefined ? job.cpuPercent : null,
+                mem: job && job.memoryBytes !== undefined ? job.memoryBytes : null
+            });
+            if (h.length > HIST_MAX) h.shift();
+        });
+        Object.keys(hist).forEach(function (k) { if (!seen[k] && k !== detailId) delete hist[k]; });
+        var load = data && data.serverLoad;
+        serverHist.push({ cpu: load && load.cpuPercent !== undefined ? load.cpuPercent : null });
+        if (serverHist.length > HIST_MAX) serverHist.shift();
+    }
+    /** A small area chart of the values (nulls are gaps); `ref` draws a dashed reference line. */
+    function spark(values, color, opts) {
+        opts = opts || {};
+        var W = 300, H = 52, pad = 3;
+        var nums = values.filter(function (v) { return v !== null && v !== undefined && isFinite(v); });
+        if (!nums.length) return '';
+        var max = Math.max.apply(null, nums.concat([opts.ref || 0, opts.min || 0])) * 1.12 || 1;
+        var n = Math.max(values.length, 2);
+        var x = function (i) { return (i / (n - 1)) * W; };
+        var y = function (v) { return H - pad - (v / max) * (H - pad * 2); };
+        var line = '', area = '', open = false, firstX = 0;
+        values.forEach(function (v, i) {
+            if (v === null || v === undefined || !isFinite(v)) {
+                if (open) { area += 'L' + x(i - 1).toFixed(1) + ' ' + H + 'Z'; open = false; }
+                return;
+            }
+            var px = x(i).toFixed(1), py = y(v).toFixed(1);
+            if (!open) { line += 'M' + px + ' ' + py; area += 'M' + px + ' ' + H + 'L' + px + ' ' + py; firstX = px; open = true; }
+            else { line += 'L' + px + ' ' + py; area += 'L' + px + ' ' + py; }
+        });
+        if (open) area += 'L' + x(values.length - 1).toFixed(1) + ' ' + H + 'Z';
+        var gid = 'sjg' + Math.random().toString(36).slice(2, 8);
+        return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
+            + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".35"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>'
+            + (opts.ref ? '<line x1="0" x2="' + W + '" y1="' + y(opts.ref).toFixed(1) + '" y2="' + y(opts.ref).toFixed(1) + '" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke"/>' : '')
+            + '<path d="' + area + '" fill="url(#' + gid + ')"/>'
+            + '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+            + '</svg>';
+    }
+    /** Performance rows of a running ffmpeg job: bandwidth, speed, buffer, CPU, memory. */
+    function graphs(s) {
+        var job = s.jobs && s.jobs[0];
+        if (!job) return '';
+        var h = hist[s.sessionId] || [];
+        var col = function (k) { return h.map(function (p) { return p[k]; }); };
+        var last = function (k) { for (var i = h.length - 1; i >= 0; i--) if (h[i][k] !== null && h[i][k] !== undefined) return h[i][k]; return null; };
+        var rows = [];
+        var rate = last('rate'), speed = last('speed'), ahead = last('ahead'), cpu = last('cpu'), mem = last('mem');
+        if (rate !== null) rows.push([t('g_rate'), mbps(rate), spark(col('rate'), '#3FE0F7')]);
+        if (speed !== null) rows.push([t('g_speed'), speed.toFixed(1).replace('.', DEC) + '×', spark(col('speed'), speed < 1.05 && !s.isPaused ? '#ff6f61' : '#3fd68f', { ref: 1 }), speed < 1.05 && !s.isPaused]);
+        if (ahead !== null) rows.push([t('g_ahead'), ahead >= 90 ? Math.round(ahead / 60) + ' ' + t('min') : Math.round(ahead) + ' ' + t('sec'), spark(col('ahead'), '#5aa9ff'), ahead < 10 && !s.isPaused]);
+        if (cpu !== null) rows.push([t('g_cpu'), cpu.toFixed(0) + ' %', spark(col('cpu'), '#E57CF7', { min: 10 })]);
+        if (mem !== null) rows.push([t('g_mem'), bytes(mem), spark(col('mem'), '#b896ff')]);
+        var body = rows.length ? '<div class="si-graphs">' + rows.map(function (r) {
+            return '<div class="si-graph"><div class="si-graph-l"><b' + (r[3] ? ' class="warn"' : '') + '>' + esc(r[1]) + '</b>' + esc(r[0]) + '</div>' + r[2] + '</div>';
+        }).join('') + '</div>' : '';
+        if (h.length < 3) body += '<div class="si-graph-note">' + esc(t('perf_wait')) + '</div>';
+        body += liveChips(s);
+        return '<section class="si-panel"><h3>' + esc(t('perf_h')) + '</h3>' + body + '</section>';
+    }
+    /** Advice for the reasons of a transcode, and for a slow or CPU-only transcode. */
+    function tips(s) {
+        var o = s.output || {};
+        var reasons = o.transcodeReasons || [];
+        var src = s.source || {};
+        var v = active(src, 'Video'), a = active(src, 'Audio'), sub = active(src, 'Subtitle');
+        var args = {
+            c: src.container ? String(src.container).split(',')[0].toUpperCase() : '',
+            v: v ? codec(v.codec) : '', a: a ? codec(a.codec) : '', s: sub ? codec(sub.codec) : '',
+            r: v ? range(v.videoRangeType) || 'HDR' : 'HDR'
+        };
+        var keys = [];
+        reasons.forEach(function (r) {
+            var k = /Bitrate/.test(r) ? 'tip_bitrate' : /Profile|Level|BitDepth|RefFrames|Anamorphic|Interlaced|Resolution|Framerate|CodecTag/.test(r) && /^Video|^RefFrames|^Anamorphic|^Interlaced/.test(r) ? 'tip_profile' : 'tip_' + r;
+            if (I18N.en[k] && keys.indexOf(k) < 0) keys.push(k);
+        });
+        var h = hist[s.sessionId] || [];
+        var speed = h.length ? h[h.length - 1].speed : null;
+        if (speed !== null && speed < 1.2 && !s.isPaused) keys.push('tip_slow');
+        var job = s.jobs && s.jobs[0];
+        if (job && o.mode === 'Transcode' && !(o.hardwareAcceleration && o.hardwareAcceleration.toLowerCase() !== 'none')) keys.push('tip_cpu');
+        if (!keys.length) return '';
+        var fill = function (txt) { return txt.replace(/\{(\w)\}/g, function (m, k) { return args[k] !== undefined ? args[k] : m; }); };
+        return '<section class="si-panel"><h3>' + esc(t('tips_h')) + '</h3><div class="si-tips">' + keys.map(function (k) {
+            var tip = t(k);
+            return '<div class="si-tip"><div class="si-tip-ic">i</div><div><b>' + esc(fill(tip[0])) + '</b><span>' + esc(fill(tip[1])) + '</span></div></div>';
+        }).join('') + '</div></section>';
     }
 
     /* ---------- formatting ---------- */
@@ -601,10 +732,8 @@
             }
         }
         var reasons = o.transcodeReasons || [];
-        var live = liveChips(s);
         return '<div class="si-sum m-' + esc(mode) + '"><div class="si-sum-ic">' + (mode === 'DirectPlay' ? '✓' : mode === 'Transcode' ? '↻' : '⇄') + '</div><div>'
             + '<div class="si-sum-t">' + esc(txt) + '</div>'
-            + live
             + (reasons.length ? '<div class="si-sum-why"><span>' + esc(t('not_supported')) + '</span>' + reasons.map(function (r) { return '<span class="si-reason">' + esc(reasonName[r] || r) + '</span>'; }).join('') + '</div>' : '')
             + '</div></div>';
     }
@@ -644,7 +773,7 @@
 
         var h = '<article class="si-session' + (s.isPaused ? '' : ' is-live') + (justOpened === s.sessionId ? ' just-opened' : '') + '">';
 
-        // header: cover, title, who; mode and collapse on the right
+        // header: cover, title, who; mode badge and preview on the right
         h += '<div class="si-hero">';
         if (s.backdropItemId) h += '<div class="si-hero-bg" style="background-image:url(\'' + ApiClient.getUrl('Items/' + s.backdropItemId + '/Images/Backdrop', { maxWidth: 1280, quality: 70 }) + '\')"></div>';
         if (s.posterItemId) h += '<div class="si-poster" style="background-image:url(\'' + ApiClient.getUrl('Items/' + s.posterItemId + '/Images/Primary', { maxHeight: 300, quality: 85 }) + '\')"></div>';
@@ -657,9 +786,8 @@
             + (s.deviceName ? '<span class="si-chip">' + esc(s.deviceName) + '</span>' : '')
             + (s.remoteEndPoint ? '<span class="si-chip">' + esc(s.remoteEndPoint) + '</span>' : '')
             + '</div></div>';
-        if (s.preview && s.preview.available) h += '<div class="si-hlive">' + preview(s) + '</div>';
-        h += '<div class="si-mode"><div class="si-actions"><span class="si-mode-name m-' + esc(mode) + '">' + esc(modeName[mode] || mode) + '</span>'
-            + '<button type="button" class="si-collapse" data-toggle="' + esc(s.sessionId) + '" aria-expanded="true">' + esc(t('collapse')) + '</button></div></div>';
+        h += '<div class="si-hero-side"><span class="si-badge m-' + esc(mode) + '">' + esc(modeName[mode] || mode) + '</span>'
+            + (s.preview && s.preview.available ? preview(s) : '') + '</div>';
         h += '</div>';
 
         h += '<div class="si-time">' + (s.isPaused ? '<span class="si-paused">' + esc(t('paused')) + '</span>' : '')
@@ -670,6 +798,8 @@
         // body: the streams
         h += '<div class="si-body">';
         h += '<section class="si-panel"><h3>' + esc(t('streams_h')) + '</h3>' + summary(s) + lanes(s) + report(s) + '</section>';
+        h += graphs(s);
+        h += tips(s);
         h += '</div>';
 
         // details as tabs; nothing open by default
@@ -685,23 +815,13 @@
         return h + '</article>';
     }
 
-    /** The live numbers of a running ffmpeg job (only what the stream tiles do not show already). */
+    /** Numbers of a running ffmpeg job that the charts do not show: data sent, hardware acceleration. */
     function liveChips(s) {
         var job = s.jobs && s.jobs[0];
         var o = s.output || {};
         var vSrc = active(s.source, 'Video');
         var items = [];
         if (job) {
-            var rate = rates[job.id || s.sessionId];
-            if (rate) items.push([t('st_now'), mbps(rate)]);
-            if (job.framerate) {
-                var speed = vSrc && vSrc.frameRate ? job.framerate / vSrc.frameRate : null;
-                items.push([t('st_speed'), speed ? speed.toFixed(1).replace('.', DEC) + '×' : fps(job.framerate), speed && speed < 1.05 && !s.isPaused ? 'warn' : '']);
-            }
-            if (job.transcodingPositionTicks && s.positionTicks !== undefined) {
-                var ahead = (job.transcodingPositionTicks - (s.positionTicks || 0)) / 1e7;
-                items.push([t('st_ahead'), ahead >= 90 ? Math.round(ahead / 60) + ' ' + t('min') : Math.max(0, Math.round(ahead)) + ' ' + t('sec'), ahead < 10 && !s.isPaused ? 'warn' : '']);
-            }
             items.push([t('st_downloaded'), bytes(job.bytesDownloaded)]);
         }
         if (o.hardwareAcceleration && o.hardwareAcceleration.toLowerCase() !== 'none') items.push([t('st_hw'), o.hardwareAcceleration.toUpperCase(), 'hw']);
@@ -809,9 +929,6 @@
     }
 
     /* ---------- page ---------- */
-    function remember() {
-        page.querySelectorAll('details[data-did]').forEach(function (d) { openState[d.getAttribute('data-did')] = d.open; });
-    }
     function updateRates(list) {
         var now = Date.now();
         list.forEach(function (s) {
@@ -825,23 +942,35 @@
             });
         });
     }
-    function totals(list) {
+    function totals(list, data) {
         var tr = list.filter(function (s) { return (s.output || {}).mode === 'Transcode'; }).length;
         var bw = 0;
         list.forEach(function (s) { (s.jobs || []).forEach(function (j) { bw += rates[j.id || s.sessionId] || 0; }); });
-        return '<div class="si-total"><b>' + list.length + '</b><span>' + esc(t('tot_play')) + '</span></div>'
+        var h = '<div class="si-total"><b>' + list.length + '</b><span>' + esc(t('tot_play')) + '</span></div>'
             + '<div class="si-total' + (tr ? ' is-transcode' : '') + '"><b>' + tr + '</b><span>' + esc(t('tot_tr')) + '</span></div>'
             + (bw ? '<div class="si-total"><b>' + mbps(bw) + '</b><span>' + esc(t('tot_bw')) + '</span></div>' : '');
+        var load = data && data.serverLoad;
+        if (load) {
+            if (load.cpuPercent !== null && load.cpuPercent !== undefined) {
+                h += '<div class="si-total" title="' + esc(t('of_cores', { n: load.cores })) + '"><b>' + Math.round(load.cpuPercent) + ' %</b><span>' + esc(t('srv_cpu')) + '</span>'
+                    + '<div class="si-spark">' + spark(serverHist.map(function (p) { return p.cpu; }), '#E57CF7', { min: 10 }) + '</div></div>';
+            }
+            if (load.memoryTotalBytes) {
+                h += '<div class="si-total"><b>' + Math.round(100 * (load.memoryUsedBytes || 0) / load.memoryTotalBytes) + ' %</b><span>' + esc(t('srv_mem')) + ' · ' + esc(bytes(load.memoryUsedBytes) + ' / ' + bytes(load.memoryTotalBytes)) + '</span></div>';
+            }
+        }
+        return h;
     }
 
     function load() {
         if (!document.body.contains(page)) { stop(); return; }
         ApiClient.getJSON(ApiClient.getUrl('StreamJelly/Sessions')).then(function (data) {
             var list = data.sessions || [];
-            remember();
             updateRates(list);
+            remember(list, data);
+            lastData = data;
             page.querySelector('#siError').innerHTML = '';
-            page.querySelector('#siTotals').innerHTML = totals(list);
+            page.querySelector('#siTotals').innerHTML = totals(list, data);
             lastList = list;
             render();
             page.querySelector('#siStatus').textContent = t('status', { v: data.serverVersion || '', t: new Date(data.generatedAtUtc).toLocaleTimeString(LANG === 'hu' ? 'hu-HU' : undefined) })
@@ -870,10 +999,13 @@
 
     page.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
 
-    page.querySelector('#siGear').addEventListener('click', function () {
-        var p = page.querySelector('#siSettings'), open = !p.classList.contains('open');
-        p.classList.toggle('open', open);
-        this.setAttribute('aria-expanded', open);
+    JELLY = (page.querySelector('.si-brand svg') || {}).outerHTML || '';
+    page.querySelector('.si-nav').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-page]');
+        if (b) showPage(b.getAttribute('data-page'));
+    });
+    page.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && detailId && currentPage === 'live') closeDetail();
     });
     page.querySelector('#siSave').addEventListener('click', function () {
         var btn = this;
@@ -892,12 +1024,13 @@
     page.querySelector('#siAuto').addEventListener('change', start);
     page.querySelector('#siInterval').addEventListener('change', start);
     page.querySelector('#siSessions').addEventListener('keydown', function (e) {
-        var c = e.target.closest('.si-card[data-toggle]');
-        if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(c.getAttribute('data-toggle')); }
+        var c = e.target.closest('.si-card[data-open]');
+        if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDetail(c.getAttribute('data-open')); }
     });
     page.querySelector('#siSessions').addEventListener('click', function (e) {
-        var tg = e.target.closest('[data-toggle]');
-        if (tg) { toggle(tg.getAttribute('data-toggle')); return; }
+        var op = e.target.closest('[data-open]');
+        if (op) { openDetail(op.getAttribute('data-open')); return; }
+        if (e.target.closest('[data-back]')) { closeDetail(); return; }
         var tab = e.target.closest('.si-tab');
         if (tab) {
             var sid = tab.getAttribute('data-sid'), id = tab.getAttribute('data-tab');

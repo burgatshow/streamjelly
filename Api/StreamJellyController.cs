@@ -80,7 +80,8 @@ public class StreamJellyController : ControllerBase
             RefreshSeconds = Math.Clamp(config.RefreshSeconds, 1, 60),
             ServerVersion = _appHost.ApplicationVersionString,
             TranscodeJobsAvailable = jobsAvailable,
-            ShowPreview = config.ShowPreview
+            ShowPreview = config.ShowPreview,
+            ServerLoad = SystemStats.ReadSystem()
         };
 
         foreach (var session in _sessionManager.Sessions.Where(s => s.NowPlayingItem is not null))
@@ -534,6 +535,9 @@ public class StreamJellyController : ControllerBase
                 if (!job.HasExited)
                 {
                     info.ProcessId = p.Id;
+                    SystemStats.ReadProcess(p.Id, out var cpu, out var rss);
+                    info.CpuPercent = cpu;
+                    info.MemoryBytes = rss;
                 }
 
                 if (config.ShowFfmpegCommand)

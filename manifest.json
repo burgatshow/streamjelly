@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/burgatshow/streamjelly/main/assets/thumb.png",
     "versions": [
       {
+        "version": "2.0.0.0",
+        "changelog": "#### Added\n- Navigation in the SeeJelly style: *Live* and *Settings* pages, pill-shaped tabs.\n- Landscape playback cards with the backdrop of what is playing, the playback mode, a pause tag and the progress; a jellyfish greets you when nothing is playing.\n- Detail page for a playback (instead of a card that expands in place): large header with backdrop and poster, *Back* button, Esc to return; when the playback ends while it is open, the page says so.\n- *Performance* section with charts of the last minutes of a transcode: bandwidth to the client, encoding speed (with the 1× line), transcoded ahead, ffmpeg CPU and memory.\n- Server load in the page header: CPU usage with a small chart, memory used / total.\n- *Tips* section: advice for each transcode reason (container, video / audio codec, picture-based subtitles, bitrate limit, HDR, profile / level, audio channels) and for slow or CPU-only transcoding.\n- Settings as their own page, every option with a short explanation.\n- API: `serverLoad` (CPU, memory, load average, cores) in the response, `cpuPercent` and `memoryBytes` per transcoding job; read from Linux `/proc`, null elsewhere.\n\n#### Changed\n- New stylesheet written from scratch on the SeeJelly design line.\n- The summary on top of *Streams* no longer repeats the live numbers; they are in the *Performance* charts.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/burgatshow/streamjelly/releases/download/v2.0.0/streamjelly_2.0.0.0.zip",
+        "checksum": "52a7e39460f379b9adc1202544a51415",
+        "timestamp": "2026-11-28T20:07:08.0000000Z"
+      },
+      {
         "version": "1.9.0.0",
         "changelog": "#### Changed\n- *Streams* section reworked:\n  - a one-sentence summary on top says what happens, e.g. *Every stream goes through unchanged, only the container changes: MKV → MP4.* or *The server re-encodes the video, audio and subtitle.*, coloured by the playback mode;\n  - the live numbers of the ffmpeg job (bandwidth to the client, encoding speed, transcoded ahead, downloaded, hardware acceleration) and the transcode reasons sit in that summary;\n  - one tile per stream with a type icon (video, audio, subtitle), the decision as a coloured tag and a coloured edge, the format in large type and the properties as small tags;\n  - nothing is repeated: a stream that goes through unchanged is shown once, not as *X → X*; the client side is only listed when it differs.\n- Header of the expanded view: only the approximate preview picture (when there is one, its time in the tooltip); the live numbers, the container and bitrate (already in the stream tiles) and the mode description under the badge are gone from the header.",
         "targetAbi": "12.4.0.0",

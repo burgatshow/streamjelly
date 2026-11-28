@@ -17,6 +17,9 @@ public class SessionsResponse
 
     public bool ShowPreview { get; set; }
 
+    /// <summary>Gets or sets the load of the server machine (null where it cannot be read).</summary>
+    public SystemLoadInfo? ServerLoad { get; set; }
+
     public List<SessionStreamInfo> Sessions { get; set; } = new();
 }
 
@@ -263,6 +266,12 @@ public class TranscodeJobInfo
 
     public string? FfmpegCommand { get; set; }
 
+    /// <summary>Gets or sets the CPU share of the ffmpeg process, in percent of the whole machine.</summary>
+    public double? CpuPercent { get; set; }
+
+    /// <summary>Gets or sets the resident memory of the ffmpeg process.</summary>
+    public long? MemoryBytes { get; set; }
+
     public FfmpegHints? Hints { get; set; }
 }
 
@@ -331,4 +340,20 @@ public class PreviewInfo
 
     /// <summary>Gets or sets the time between two thumbnails, in milliseconds.</summary>
     public int IntervalMs { get; set; }
+}
+
+/// <summary>Load of the server machine.</summary>
+public class SystemLoadInfo
+{
+    /// <summary>Gets or sets the CPU usage in percent (null on the first measurement).</summary>
+    public double? CpuPercent { get; set; }
+
+    public long? MemoryUsedBytes { get; set; }
+
+    public long? MemoryTotalBytes { get; set; }
+
+    /// <summary>Gets or sets the 1-minute load average.</summary>
+    public double? LoadAverage { get; set; }
+
+    public int Cores { get; set; }
 }

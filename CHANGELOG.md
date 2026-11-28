@@ -8,6 +8,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow the plu
 
 ## English
 
+### [2.0.0] – 2026-11-28
+#### Added
+- Navigation in the SeeJelly style: *Live* and *Settings* pages, pill-shaped tabs.
+- Landscape playback cards with the backdrop of what is playing, the playback mode, a pause tag and the progress; a jellyfish greets you when nothing is playing.
+- Detail page for a playback (instead of a card that expands in place): large header with backdrop and poster, *Back* button, Esc to return; when the playback ends while it is open, the page says so.
+- *Performance* section with charts of the last minutes of a transcode: bandwidth to the client, encoding speed (with the 1× line), transcoded ahead, ffmpeg CPU and memory.
+- Server load in the page header: CPU usage with a small chart, memory used / total.
+- *Tips* section: advice for each transcode reason (container, video / audio codec, picture-based subtitles, bitrate limit, HDR, profile / level, audio channels) and for slow or CPU-only transcoding.
+- Settings as their own page, every option with a short explanation.
+- API: `serverLoad` (CPU, memory, load average, cores) in the response, `cpuPercent` and `memoryBytes` per transcoding job; read from Linux `/proc`, null elsewhere.
+
+#### Changed
+- New stylesheet written from scratch on the SeeJelly design line.
+- The summary on top of *Streams* no longer repeats the live numbers; they are in the *Performance* charts.
+
 ### [1.9.0] – 2026-11-21
 #### Changed
 - *Streams* section reworked:
@@ -115,6 +130,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow the plu
 ---
 
 ## Magyar
+
+### [2.0.0] – 2026-11-28
+#### Új
+- Navigáció a SeeJelly stílusában: *Élő* és *Beállítások* oldal, kapszula alakú fülek.
+- Fekvő lejátszás-kártyák a lejátszott tartalom háttérképével, a lejátszási móddal, szünet címkével és a haladással; ha semmi nem megy, a medúza köszönt.
+- Saját lap minden lejátszásnak (a helyben kinyíló kártya helyett): nagy fejléc háttérképpel és poszterrel, *Vissza* gomb, Esc-re visszalép; ha a lejátszás közben véget ér, a lap ezt kiírja.
+- *Teljesítmény* szekció grafikonokkal egy átkódolás elmúlt perceiről: sávszélesség a kliens felé, kódolási sebesség (az 1× vonallal), előre átkódolt rész, ffmpeg CPU és memória.
+- Szerverterhelés a fejlécben: CPU-használat kis grafikonnal, memória (foglalt / összes).
+- *Tippek* szekció: tanács minden átkódolási okra (konténer, videó- / hangkodek, képalapú felirat, bitráta-korlát, HDR, profil / level, hangcsatornák) és a lassú vagy processzoron futó átkódolásra.
+- A beállítások saját oldalon, minden opció rövid magyarázattal.
+- API: `serverLoad` (CPU, memória, load average, magok) a válaszban, `cpuPercent` és `memoryBytes` átkódolási folyamatonként; a Linux `/proc`-ból, máshol null.
+
+#### Változott
+- Az alapoktól újraírt stíluslap a SeeJelly design vonalán.
+- A *Stream-ek* tetején lévő összefoglaló már nem ismétli az élő számokat; ezek a *Teljesítmény* grafikonjain vannak.
 
 ### [1.9.0] – 2026-11-21
 #### Változott

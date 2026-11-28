@@ -16,14 +16,17 @@ The page lives in the Jellyfin dashboard (left menu → *StreamJelly*), is visib
 
 ### Features
 
-- **Card per playback** – cover, title, user, client, playback mode and progress. Click a card to expand it.
-- **Source → Server → Client lanes** – one lane each for video, audio and subtitle, showing the source format, the server's decision and what the client receives (e.g. `4K HEVC HDR10 → 1080p H.264`).
-- **Live numbers** – current bandwidth to the client, target bitrate, encoding speed (e.g. `4.0×`), how far ahead the transcode is, data downloaded, hardware acceleration. Values that indicate trouble (encoding speed near 1×, small buffer) turn red.
-- **Transcode reasons** – what the client does not support (video codec, subtitle format, bitrate limit…).
+- **Live page** – one landscape card per playback with the backdrop of what is playing: title, user, client, playback mode and progress. Click a card to open its detail page.
+- **Server load** – CPU (with a small chart) and memory of the server machine in the page header, next to the number of playbacks, transcodes and the outgoing transcoded bandwidth.
+- **Detail page** – a large header with the backdrop, poster, user and client, the playback mode and the approximate preview (optional).
+- **Streams** – a one-sentence summary of what happens (e.g. *only the container changes: MKV → MP4*) with the transcode reasons, then one tile per stream (video, audio, subtitle): source format, the server's decision and what the client receives.
+- **Performance** – charts of the last minutes of a transcode: bandwidth to the client, encoding speed (with the 1× line), transcoded ahead, CPU and memory of the ffmpeg process. Values that indicate trouble turn red.
+- **Tips** – advice for every transcode reason and for slow or CPU-only transcoding, e.g. how to avoid burning in PGS subtitles.
 - **Client report** – the audio and subtitle track the client last reported, and when.
-- **Approximate preview** (optional) – the trickplay thumbnail closest to the current playback position. Needs trickplay images for the video.
-- **Details** (tabs: source file, output, ffmpeg, all streams, ffmpeg command) – source file info, every stream of the file (HDR / Dolby Vision type, bit depth, pixel format, colour space, channel layout…), ffmpeg encoder settings and the full ffmpeg command line with a copy button.
-- **Totals** – number of playbacks, transcodes and the total outgoing transcoded bandwidth.
+- **Details** (tabs: source file, output, ffmpeg, all streams, ffmpeg command) – source file info, every stream of the file grouped by type, ffmpeg encoder settings and the full ffmpeg command line with a copy button.
+- **Settings page** – auto refresh and its interval, file paths, ffmpeg command, approximate preview.
+
+Server load and the ffmpeg CPU / memory are read from Linux `/proc`, so they show on Linux servers (including Docker); elsewhere they are left out.
 
 ![Expanded card](docs/expanded.png)
 
@@ -140,14 +143,17 @@ Az oldal a Jellyfin Vezérlőpultjában van (bal oldali menü → *StreamJelly*)
 
 ### Funkciók
 
-- **Kártya lejátszásonként** – borító, cím, felhasználó, kliens, lejátszási mód és haladás. Kattintásra kibontható.
-- **Forrás → Szerver → Kliens sávok** – videóra, hangra és feliratra külön: mi a forrás, mit dönt a szerver, és mit kap a kliens (pl. `4K HEVC HDR10 → 1080p H.264`).
-- **Élő számok** – aktuális sávszélesség a kliens felé, cél bitráta, kódolási sebesség (pl. `4,0×`), mennyi van előre átkódolva, letöltött adat, hardveres gyorsítás. A problémát jelző értékek (1× körüli sebesség, kevés puffer) pirosak.
-- **Átkódolás okai** – mit nem támogat a kliens (videó kodek, felirat formátum, bitráta-limit…).
+- **Élő oldal** – lejátszásonként egy fekvő kártya a lejátszott tartalom háttérképével: cím, felhasználó, kliens, lejátszási mód és haladás. Kattintásra megnyílik a lejátszás saját lapja.
+- **Szerverterhelés** – a szerver CPU-ja (kis grafikonnal) és memóriája a fejlécben, a lejátszások, az átkódolások és a kimenő átkódolt sávszélesség mellett.
+- **Részletes lap** – nagy fejléc háttérképpel, poszterrel, felhasználóval és klienssel, a lejátszási móddal és a megközelítő előnézettel (bekapcsolható).
+- **Stream-ek** – egy mondatos összefoglaló arról, mi történik (pl. *csak a konténer változik: MKV → MP4*) az átkódolás okaival, alatta stream-enként egy csempe (videó, hang, felirat): a forrás formátuma, a szerver döntése és amit a kliens kap.
+- **Teljesítmény** – grafikonok egy átkódolás elmúlt perceiről: sávszélesség a kliens felé, kódolási sebesség (az 1× vonallal), előre átkódolt rész, az ffmpeg folyamat CPU- és memóriahasználata. A problémát jelző értékek pirosak.
+- **Tippek** – tanács minden átkódolási okra és a lassú vagy processzoron futó átkódolásra, pl. hogyan kerülhető el a PGS felirat beégetése.
 - **Kliens jelentése** – melyik hang- és feliratsávot jelentette utoljára a kliens, és mikor.
-- **Megközelítő előnézet** (bekapcsolható) – a lejátszás aktuális helyéhez legközelebbi trickplay kép. A videóhoz trickplay képek kellenek.
-- **Részletek** (füleken: forrásfájl, kimenet, ffmpeg, összes stream, ffmpeg parancs) – forrásfájl adatai, a fájl összes stream-je (HDR / Dolby Vision, bitmélység, pixel formátum, színtér, csatornakiosztás…), ffmpeg encoder beállítások és a teljes ffmpeg parancs, másolás gombbal.
-- **Összesítő** – lejátszások és átkódolások száma, összes kimenő átkódolt sávszélesség.
+- **Részletek** (füleken: forrásfájl, kimenet, ffmpeg, összes stream, ffmpeg parancs) – forrásfájl adatai, a fájl összes stream-je típus szerint csoportosítva, ffmpeg encoder beállítások és a teljes ffmpeg parancs, másolás gombbal.
+- **Beállítások oldal** – automatikus frissítés és gyakorisága, fájlútvonalak, ffmpeg parancs, megközelítő előnézet.
+
+A szerverterhelést és az ffmpeg CPU- és memóriahasználatát a Linux `/proc` fájlrendszeréből olvassa, ezért Linux szervereken (Dockerben is) jelenik meg; máshol kimarad.
 
 ### Állapotok
 
