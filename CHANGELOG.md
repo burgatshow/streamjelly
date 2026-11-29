@@ -8,6 +8,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow the plu
 
 ## English
 
+### [2.1.1] – 2026-11-29
+#### Fixed
+- The page header (logo and live tiles) collapsed into a thin strip: the bars on the Statistics page reused its CSS class name.
+
 ### [2.1.0] – 2026-11-28
 #### Added
 - *History* page: every finished playback, grouped by day (today, yesterday, then dates): title, user, client, address, playback mode, what changed (e.g. `4K HEVC → 1080p H.264`, `MKV → MP4`), hardware acceleration, reasons, start–end time, watched time, watched to the end, data sent. Filters: 7 / 30 / 90 days or all, user, client, mode, title search.
@@ -138,6 +142,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow the plu
 ---
 
 ## Magyar
+
+### [2.1.1] – 2026-11-29
+#### Javítva
+- Az oldal fejléce (logó és élő csempék) vékony csíkká zsugorodott: a Statisztika oldal sávjai ugyanazt a CSS osztálynevet használták.
 
 ### [2.1.0] – 2026-11-28
 #### Új

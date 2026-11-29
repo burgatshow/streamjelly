@@ -286,8 +286,8 @@
 #StreamJellyPage .si-barrow > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #StreamJellyPage .si-barrow small { display: block; color: var(--si-muted); font-size: .85em; }
 #StreamJellyPage .si-barrow > b { text-align: right; }
-#StreamJellyPage .si-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
-#StreamJellyPage .si-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffb23f, #ff8a5c); }
+#StreamJellyPage .si-meter { height: 10px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+#StreamJellyPage .si-meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffb23f, #ff8a5c); }
 #StreamJellyPage .si-danger { border: 1px solid rgba(255,111,97,.5); background: rgba(255,111,97,.12); color: #ffb3aa; font: inherit; font-weight: 650; font-size: .88em; padding: .5em 1.1em; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 #StreamJellyPage .si-danger.sure { background: var(--si-burn); color: #1a0703; }
 #StreamJellyPage .si-filters.si-glass, #StreamJellyPage .si-spanel.si-glass { }
@@ -311,7 +311,7 @@
     #StreamJellyPage .si-hrow { grid-template-columns: 2.6em minmax(0, 1fr); }
     #StreamJellyPage .si-hside { grid-column: 2; text-align: left; justify-items: start; display: flex; flex-wrap: wrap; gap: .2em .9em; }
     #StreamJellyPage .si-barrow { grid-template-columns: minmax(0, 1fr) 3.5em; }
-    #StreamJellyPage .si-barrow .si-bar, #StreamJellyPage .si-barrow .si-stack { grid-column: 1 / -1; grid-row: 2; }
+    #StreamJellyPage .si-barrow .si-meter, #StreamJellyPage .si-barrow .si-stack { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
     #StreamJellyPage .si-glow::before, #StreamJellyPage .si-empty svg, #StreamJellyPage .si-session.is-live .si-flow::before, #StreamJellyPage .si-session.just-opened { animation: none; }
@@ -1268,7 +1268,7 @@
             } else {
                 var rmax = rc[reasons[0]];
                 h += '<div class="si-bars">' + reasons.map(function (x) {
-                    return '<div class="si-barrow"><span>' + esc(reasonName[x] || x) + '</span><div class="si-bar"><i style="width:' + (100 * rc[x] / rmax).toFixed(1) + '%"></i></div><b>' + esc(t('s_times', { n: rc[x] })) + '</b></div>';
+                    return '<div class="si-barrow"><span>' + esc(reasonName[x] || x) + '</span><div class="si-meter"><i style="width:' + (100 * rc[x] / rmax).toFixed(1) + '%"></i></div><b>' + esc(t('s_times', { n: rc[x] })) + '</b></div>';
                 }).join('') + '</div>';
                 var top = reasons[0];
                 var k = /Bitrate/.test(top) ? 'tip_bitrate' : (/^Video(Profile|Level|BitDepth|Resolution|Framerate|CodecTag)|^RefFrames|^Anamorphic|^Interlaced/.test(top) ? 'tip_profile' : 'tip_' + top);
