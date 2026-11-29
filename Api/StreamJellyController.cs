@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using Jellyfin.Plugin.StreamJelly.History;
 using MediaBrowser.Common.Api;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Library;
@@ -45,6 +46,7 @@ public class StreamJellyController : ControllerBase
     private readonly ITranscodeManager _transcodeManager;
     private readonly IServerApplicationHost _appHost;
     private readonly ITrickplayManager _trickplayManager;
+    private readonly HistoryStore _history;
     private readonly ILogger<StreamJellyController> _logger;
 
     public StreamJellyController(
@@ -53,6 +55,7 @@ public class StreamJellyController : ControllerBase
         ITranscodeManager transcodeManager,
         IServerApplicationHost appHost,
         ITrickplayManager trickplayManager,
+        HistoryStore history,
         ILogger<StreamJellyController> logger)
     {
         _sessionManager = sessionManager;
@@ -60,6 +63,7 @@ public class StreamJellyController : ControllerBase
         _transcodeManager = transcodeManager;
         _appHost = appHost;
         _trickplayManager = trickplayManager;
+        _history = history;
         _logger = logger;
     }
 
@@ -111,6 +115,35 @@ public class StreamJellyController : ControllerBase
         }
 
         return new JsonResult(response, _jsonOptions);
+    }
+
+    /// <summary>
+    /// Gets the finished playbacks of the last <paramref name="days"/> days (0: everything kept), newest first.
+    /// </summary>
+    /// <param name="days">How many days back.</param>
+    /// <returns>The history and its settings.</returns>
+    [HttpGet("History")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public ActionResult GetHistory([FromQuery] int days = 30)
+    {
+        var config = Plugin.Instance?.Configuration ?? new PluginConfiguration();
+        var result = new
+        {
+            Enabled = config.EnableHistory,
+            RetentionDays = config.HistoryDays,
+            Records = _history.Read(Math.Max(0, days))
+        };
+        return new JsonResult(result, _jsonOptions);
+    }
+
+    /// <summary>Deletes the whole playback history.</summary>
+    /// <returns>No content.</returns>
+    [HttpDelete("History")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public ActionResult DeleteHistory()
+    {
+        _history.Clear();
+        return NoContent();
     }
 
     private SessionStreamInfo BuildSession(SessionInfo session, List<TranscodingJob> allJobs, PluginConfiguration config)

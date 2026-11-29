@@ -22,11 +22,13 @@ The page lives in the Jellyfin dashboard (left menu → *StreamJelly*), is visib
 - **Streams** – a one-sentence summary of what happens (e.g. *only the container changes: MKV → MP4*) with the transcode reasons, then one tile per stream (video, audio, subtitle): source format, the server's decision and what the client receives.
 - **Performance** – charts of the last minutes of a transcode: bandwidth to the client, encoding speed (with the 1× line), transcoded ahead, CPU and memory of the ffmpeg process. Values that indicate trouble turn red.
 - **Tips** – advice for every transcode reason and for slow or CPU-only transcoding, e.g. how to avoid burning in PGS subtitles.
+- **History** – every finished playback, grouped by day: who, what, on which client, how (direct play / remux / transcode, what changed, hardware acceleration, reasons), when, how long and how much data. Filter by period, user, client and mode, search by title.
+- **Statistics** – playbacks, watched time, transcode share and data sent for 7 / 30 / 90 days or everything; playback modes, playbacks per day, why playback is not direct (with a tip for the most common reason), clients, users, time of day.
 - **Client report** – the audio and subtitle track the client last reported, and when.
 - **Details** (tabs: source file, output, ffmpeg, all streams, ffmpeg command) – source file info, every stream of the file grouped by type, ffmpeg encoder settings and the full ffmpeg command line with a copy button.
-- **Settings page** – auto refresh and its interval, file paths, ffmpeg command, approximate preview.
+- **Settings page** – auto refresh and its interval, file paths, ffmpeg command, approximate preview, history recording, how long the history is kept (days; 0 keeps everything), deleting the history.
 
-Server load and the ffmpeg CPU / memory are read from Linux `/proc`, so they show on Linux servers (including Docker); elsewhere they are left out.
+Server load and the ffmpeg CPU / memory are read from Linux `/proc`, so they show on Linux servers (including Docker); elsewhere they are left out. The history is stored in Jellyfin's data folder as `streamjelly/history.jsonl` (one line per playback).
 
 ![Expanded card](docs/expanded.png)
 
@@ -124,6 +126,9 @@ Plugin.cs                         plugin entry, dashboard page registration
 Configuration/PluginConfiguration.cs
 Api/StreamJellyController.cs  REST endpoint, session / stream / ffmpeg analysis
 Api/Dtos.cs                       response models
+Api/SystemStats.cs                server load from /proc
+History/                          playback history: recorder, store, record
+PluginServiceRegistrator.cs       registers the history services
 Web/streamjelly.html          dashboard page (HTML, CSS, JS – embedded resource)
 meta.json                         plugin manifest
 assets/                           logo (SVG), icons, plugin card image (thumb.png)
@@ -149,11 +154,13 @@ Az oldal a Jellyfin Vezérlőpultjában van (bal oldali menü → *StreamJelly*)
 - **Stream-ek** – egy mondatos összefoglaló arról, mi történik (pl. *csak a konténer változik: MKV → MP4*) az átkódolás okaival, alatta stream-enként egy csempe (videó, hang, felirat): a forrás formátuma, a szerver döntése és amit a kliens kap.
 - **Teljesítmény** – grafikonok egy átkódolás elmúlt perceiről: sávszélesség a kliens felé, kódolási sebesség (az 1× vonallal), előre átkódolt rész, az ffmpeg folyamat CPU- és memóriahasználata. A problémát jelző értékek pirosak.
 - **Tippek** – tanács minden átkódolási okra és a lassú vagy processzoron futó átkódolásra, pl. hogyan kerülhető el a PGS felirat beégetése.
+- **Előzmények** – minden befejezett lejátszás, napok szerint: ki, mit, melyik kliensen, hogyan (közvetlen / remux / átkódolás, mi változott, hardveres gyorsítás, okok), mikor, mennyi ideig és mennyi adattal. Szűrés időszakra, felhasználóra, kliensre és módra, keresés címre.
+- **Statisztika** – lejátszások, nézett idő, átkódolási arány és kiküldött adat 7 / 30 / 90 napra vagy mindenre; lejátszási módok, lejátszások naponta, miért nem közvetlen a lejátszás (a leggyakoribb okra tippel), kliensek, felhasználók, napszakok.
 - **Kliens jelentése** – melyik hang- és feliratsávot jelentette utoljára a kliens, és mikor.
 - **Részletek** (füleken: forrásfájl, kimenet, ffmpeg, összes stream, ffmpeg parancs) – forrásfájl adatai, a fájl összes stream-je típus szerint csoportosítva, ffmpeg encoder beállítások és a teljes ffmpeg parancs, másolás gombbal.
-- **Beállítások oldal** – automatikus frissítés és gyakorisága, fájlútvonalak, ffmpeg parancs, megközelítő előnézet.
+- **Beállítások oldal** – automatikus frissítés és gyakorisága, fájlútvonalak, ffmpeg parancs, megközelítő előnézet, előzmények rögzítése, megőrzési idő (napokban; 0 = mindent megtart), előzmények törlése.
 
-A szerverterhelést és az ffmpeg CPU- és memóriahasználatát a Linux `/proc` fájlrendszeréből olvassa, ezért Linux szervereken (Dockerben is) jelenik meg; máshol kimarad.
+A szerverterhelést és az ffmpeg CPU- és memóriahasználatát a Linux `/proc` fájlrendszeréből olvassa, ezért Linux szervereken (Dockerben is) jelenik meg; máshol kimarad. Az előzmények a Jellyfin adatmappájában vannak: `streamjelly/history.jsonl` (lejátszásonként egy sor).
 
 ### Állapotok
 
@@ -249,6 +256,9 @@ Plugin.cs                         plugin belépési pont, vezérlőpult oldal re
 Configuration/PluginConfiguration.cs
 Api/StreamJellyController.cs  REST végpont, munkamenet / stream / ffmpeg elemzés
 Api/Dtos.cs                       válasz modellek
+Api/SystemStats.cs                szerverterhelés a /proc-ból
+History/                          lejátszási előzmények: rögzítő, tároló, rekord
+PluginServiceRegistrator.cs       az előzmények szolgáltatásainak regisztrálása
 Web/streamjelly.html          vezérlőpult oldal (HTML, CSS, JS – beágyazott erőforrás)
 meta.json                         plugin manifest
 assets/                           logó (SVG), ikonok, plugin kártya kép (thumb.png)

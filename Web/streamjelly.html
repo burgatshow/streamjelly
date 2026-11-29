@@ -66,8 +66,9 @@
 #StreamJellyPage .si-total .si-spark svg { width: 100%; height: 100%; display: block; }
 
 /* pill navigation */
-#StreamJellyPage .si-nav { display: inline-flex; gap: .25em; padding: .3em; margin-bottom: 1.6em; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--si-line); }
-#StreamJellyPage .si-nav button { border: 0; background: none; color: var(--si-muted); font: inherit; font-weight: 650; font-size: .92em; padding: .5em 1.2em; border-radius: 999px; cursor: pointer; transition: background .25s var(--si-ease), color .25s var(--si-ease); }
+#StreamJellyPage .si-nav { display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: .25em; padding: .3em; margin-bottom: 1.6em; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--si-line); }
+#StreamJellyPage .si-nav::-webkit-scrollbar { display: none; }
+#StreamJellyPage .si-nav button { white-space: nowrap; flex: none; border: 0; background: none; color: var(--si-muted); font: inherit; font-weight: 650; font-size: .92em; padding: .5em 1.2em; border-radius: 999px; cursor: pointer; transition: background .25s var(--si-ease), color .25s var(--si-ease); }
 #StreamJellyPage .si-nav button:hover { color: var(--si-text); background: rgba(255,255,255,.08); }
 #StreamJellyPage .si-nav button[aria-selected="true"] { background: #fff; color: #000; }
 
@@ -242,6 +243,55 @@
 #StreamJellyPage .si-set-actions { display: flex; justify-content: flex-end; gap: .6em; padding: 1em 0 .9em; border-top: 1px solid var(--si-faint); }
 #StreamJellyPage .si-save { border: 0; border-radius: 999px; background: var(--si-focus); color: #fff; font: inherit; font-weight: 650; padding: .6em 1.6em; cursor: pointer; }
 
+/* ---------- history and statistics ---------- */
+#StreamJellyPage .si-filters { display: flex; flex-wrap: wrap; gap: .6em; align-items: center; padding: .8em 1em; border-radius: 22px; margin-bottom: 1.2em; }
+#StreamJellyPage .si-seg { display: inline-flex; gap: .2em; padding: .25em; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--si-line); }
+#StreamJellyPage .si-seg button { border: 0; background: none; color: var(--si-muted); font: inherit; font-weight: 650; font-size: .82em; padding: .4em .9em; border-radius: 999px; cursor: pointer; }
+#StreamJellyPage .si-seg button:hover { color: var(--si-text); }
+#StreamJellyPage .si-seg button[aria-pressed="true"] { background: #fff; color: #000; }
+#StreamJellyPage .si-filters select, #StreamJellyPage .si-filters input[type=search] { font: inherit; font-size: .85em; color: var(--si-text); background: rgba(255,255,255,.08); border: 1px solid var(--si-line); border-radius: 999px; padding: .45em .9em; }
+#StreamJellyPage .si-filters select option { color: #000; }
+#StreamJellyPage .si-filters input[type=search] { flex: 1 1 12em; min-width: 10em; }
+#StreamJellyPage .si-hsum { color: var(--si-muted); font-size: .88em; margin: 0 0 .8em .3em; }
+#StreamJellyPage .si-day { margin: 1.4em 0 .6em .3em; font-size: .95em; font-weight: 700; letter-spacing: -.01em; }
+#StreamJellyPage .si-day:first-of-type { margin-top: .4em; }
+#StreamJellyPage .si-day small { color: var(--si-muted); font-weight: 500; margin-left: .4em; }
+#StreamJellyPage .si-hrow { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; gap: 1em; align-items: center; padding: .75em 1em; border-radius: 18px; margin-bottom: .5em; background: var(--si-glass); border: 1px solid var(--si-line); }
+#StreamJellyPage .si-hthumb { width: 3.2em; aspect-ratio: 2/3; border-radius: 8px; background: rgba(255,255,255,.06) center/cover; }
+#StreamJellyPage .si-hmain { min-width: 0; }
+#StreamJellyPage .si-htitle { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#StreamJellyPage .si-htitle small { color: var(--si-muted); font-weight: 500; margin-left: .4em; }
+#StreamJellyPage .si-hwho { font-size: .82em; color: var(--si-muted); margin-top: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#StreamJellyPage .si-hfmt .si-reason { font-size: .78em; padding: .2em .65em; }
+#StreamJellyPage .si-hfmt { display: flex; flex-wrap: wrap; gap: .35em; margin-top: .45em; align-items: center; }
+#StreamJellyPage .si-hside { text-align: right; font-size: .82em; color: var(--si-muted); display: grid; gap: .3em; justify-items: end; }
+#StreamJellyPage .si-hside b { color: var(--si-text); font-weight: 700; font-size: 1.05em; }
+#StreamJellyPage .si-stiles { display: flex; flex-wrap: wrap; gap: .6em; margin-bottom: 1em; }
+#StreamJellyPage .si-spanel { border-radius: 24px; padding: 1.15em 1.4em 1.3em; margin-bottom: 1em; }
+#StreamJellyPage .si-spanel > h3 { font-size: 1.08em; font-weight: 750; margin: 0 0 .8em; }
+#StreamJellyPage .si-stack { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); }
+#StreamJellyPage .si-stack i { display: block; height: 100%; }
+#StreamJellyPage .si-stack.sm { height: 6px; }
+#StreamJellyPage .c-DirectPlay { background: var(--si-direct); }
+#StreamJellyPage .c-DirectStream { background: var(--si-copy); }
+#StreamJellyPage .c-Transcode { background: var(--si-transcode); }
+#StreamJellyPage .c-Unknown { background: var(--si-dim); }
+#StreamJellyPage .si-legend { display: flex; flex-wrap: wrap; gap: .4em 1.4em; margin-top: .8em; font-size: .85em; color: var(--si-muted); }
+#StreamJellyPage .si-legend span::before { content: ""; display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .45em; vertical-align: -.05em; background: var(--dot); }
+#StreamJellyPage .si-legend b { color: var(--si-text); margin-left: .3em; }
+#StreamJellyPage .si-chart svg { width: 100%; height: 150px; display: block; }
+#StreamJellyPage .si-chart-x { display: flex; justify-content: space-between; font-size: .75em; color: var(--si-muted); margin-top: .35em; }
+#StreamJellyPage .si-bars { display: grid; gap: .55em; }
+#StreamJellyPage .si-barrow { display: grid; grid-template-columns: minmax(8em, 16em) minmax(0, 1fr) 4.5em; gap: .9em; align-items: center; font-size: .88em; }
+#StreamJellyPage .si-barrow > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#StreamJellyPage .si-barrow small { display: block; color: var(--si-muted); font-size: .85em; }
+#StreamJellyPage .si-barrow > b { text-align: right; }
+#StreamJellyPage .si-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+#StreamJellyPage .si-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffb23f, #ff8a5c); }
+#StreamJellyPage .si-danger { border: 1px solid rgba(255,111,97,.5); background: rgba(255,111,97,.12); color: #ffb3aa; font: inherit; font-weight: 650; font-size: .88em; padding: .5em 1.1em; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+#StreamJellyPage .si-danger.sure { background: var(--si-burn); color: #1a0703; }
+#StreamJellyPage .si-filters.si-glass, #StreamJellyPage .si-spanel.si-glass { }
+
 #StreamJellyPage button:focus-visible, #StreamJellyPage .si-card:focus-visible, #StreamJellyPage input:focus-visible { outline: 2px solid var(--si-accent); outline-offset: 3px; }
 
 @media (max-width: 760px) {
@@ -258,6 +308,10 @@
     #StreamJellyPage .si-trk-ic { width: 2.2em; height: 2.2em; }
     #StreamJellyPage .si-graph { grid-template-columns: 1fr; gap: .3em; }
     #StreamJellyPage .si-settings { padding: .4em 1.1em; }
+    #StreamJellyPage .si-hrow { grid-template-columns: 2.6em minmax(0, 1fr); }
+    #StreamJellyPage .si-hside { grid-column: 2; text-align: left; justify-items: start; display: flex; flex-wrap: wrap; gap: .2em .9em; }
+    #StreamJellyPage .si-barrow { grid-template-columns: minmax(0, 1fr) 3.5em; }
+    #StreamJellyPage .si-barrow .si-bar, #StreamJellyPage .si-barrow .si-stack { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
     #StreamJellyPage .si-glow::before, #StreamJellyPage .si-empty svg, #StreamJellyPage .si-session.is-live .si-flow::before, #StreamJellyPage .si-session.just-opened { animation: none; }
@@ -280,6 +334,8 @@
 
     <nav class="si-nav" role="tablist">
         <button type="button" role="tab" data-page="live" aria-selected="true" data-i18n="nav_live">Live</button>
+        <button type="button" role="tab" data-page="history" aria-selected="false" data-i18n="nav_history">History</button>
+        <button type="button" role="tab" data-page="stats" aria-selected="false" data-i18n="nav_stats">Statistics</button>
         <button type="button" role="tab" data-page="settings" aria-selected="false" data-i18n="settings">Settings</button>
     </nav>
 
@@ -288,6 +344,9 @@
         <div id="siSessions"></div>
     </section>
 
+    <section id="siPageHistory" hidden></section>
+    <section id="siPageStats" hidden></section>
+
     <section id="siPageSettings" hidden>
         <div class="si-settings">
             <label class="si-set"><span><b data-i18n="auto_refresh">Auto refresh</b><small data-i18n="auto_refresh_h"></small></span><input type="checkbox" id="siAuto" checked></label>
@@ -295,6 +354,9 @@
             <label class="si-set"><span><b data-i18n="show_paths">Show file paths</b><small data-i18n="show_paths_h"></small></span><input type="checkbox" id="siShowPaths"></label>
             <label class="si-set"><span><b data-i18n="show_cmd">Show ffmpeg command</b><small data-i18n="show_cmd_h"></small></span><input type="checkbox" id="siShowCmd"></label>
             <label class="si-set"><span><b data-i18n="show_preview">Show approximate preview</b><small data-i18n="show_preview_h"></small></span><input type="checkbox" id="siShowPreview"></label>
+            <label class="si-set"><span><b data-i18n="history_rec">Record playback history</b><small data-i18n="history_rec_h"></small></span><input type="checkbox" id="siHistory" checked></label>
+            <label class="si-set"><span><b data-i18n="history_days">Keep history for</b><small data-i18n="history_days_h"></small></span><input type="number" id="siHistoryDays" min="0" max="3650" value="90"></label>
+            <div class="si-set"><span><b data-i18n="history_clear">Delete history</b><small data-i18n="history_clear_h"></small></span><button type="button" class="si-danger" id="siClear" data-i18n="history_clear">Delete history</button></div>
             <div class="si-set-actions"><button type="button" class="si-save" id="siSave" data-i18n="save">Save</button></div>
         </div>
     </section>
@@ -326,6 +388,20 @@
     var DEC = LANG === 'hu' ? ',' : '.';
     var I18N = {
         en: {
+            nav_history: 'History', nav_stats: 'Statistics',
+            p_7: '7 days', p_30: '30 days', p_90: '90 days', p_all: 'All',
+            f_users: 'All users', f_clients: 'All clients', f_modes: 'Every mode', f_search: 'Search title…',
+            today: 'Today', yesterday: 'Yesterday', dur_h: 'h', dur_m: 'min',
+            h_empty_title: 'No playback recorded yet', h_empty_text: 'Finished playbacks appear here.',
+            h_nomatch: 'Nothing matches the filters.', h_disabled: 'Recording is turned off. Turn it on in Settings.',
+            h_count: '{n} playbacks, {d} watched', watched: 'watched', sent: 'sent', completed: 'to the end',
+            s_plays: 'playbacks', s_watched: 'watched', s_tr_share: 'transcoded', s_data: 'sent by transcodes and remuxes',
+            s_modes: 'Playback modes', s_daily: 'Playbacks per day', s_weekly: 'Playbacks per week', s_reasons: 'Why playback is not direct',
+            s_clients: 'Clients', s_users: 'Users', s_hours: 'Time of day', s_none: 'No playback in this period.',
+            s_top: 'Most common: {r}', s_times: '{n}×', s_tr_of: '{p} transcoded', s_no_reasons: 'Nothing was transcoded in this period.',
+            history_rec: 'Record playback history', history_rec_h: 'Every finished playback is saved for History and Statistics.',
+            history_days: 'Keep history for', history_days_h: 'Days; 0 keeps everything.',
+            history_clear: 'Delete history', history_clear_h: 'Deletes every recorded playback.', history_clear_sure: 'Click again to delete', history_cleared: 'Deleted',
             nav_live: 'Live', back: 'Back', interval_l: 'Refresh interval',
             auto_refresh_h: 'Reload the live data by itself.', interval_h: 'How often, in seconds (1–60).',
             show_paths_h: 'File and folder paths of the source and the transcode output.', show_cmd_h: 'The full ffmpeg command line in the details.',
@@ -395,6 +471,20 @@
             }
         },
         hu: {
+            nav_history: 'Előzmények', nav_stats: 'Statisztika',
+            p_7: '7 nap', p_30: '30 nap', p_90: '90 nap', p_all: 'Mind',
+            f_users: 'Minden felhasználó', f_clients: 'Minden kliens', f_modes: 'Minden mód', f_search: 'Keresés címre…',
+            today: 'Ma', yesterday: 'Tegnap', dur_h: 'ó', dur_m: 'p',
+            h_empty_title: 'Még nincs rögzített lejátszás', h_empty_text: 'A befejezett lejátszások itt jelennek meg.',
+            h_nomatch: 'A szűrőknek egy lejátszás sem felel meg.', h_disabled: 'A rögzítés ki van kapcsolva. A Beállításokban kapcsolhatod be.',
+            h_count: '{n} lejátszás, {d} nézett idő', watched: 'nézve', sent: 'kiküldve', completed: 'végignézve',
+            s_plays: 'lejátszás', s_watched: 'nézett idő', s_tr_share: 'átkódolva', s_data: 'kiküldve átkódolással és remuxszal',
+            s_modes: 'Lejátszási módok', s_daily: 'Lejátszások naponta', s_weekly: 'Lejátszások hetente', s_reasons: 'Miért nem közvetlen a lejátszás',
+            s_clients: 'Kliensek', s_users: 'Felhasználók', s_hours: 'Napszakok', s_none: 'Ebben az időszakban nem volt lejátszás.',
+            s_top: 'A leggyakoribb: {r}', s_times: '{n}×', s_tr_of: '{p} átkódolva', s_no_reasons: 'Ebben az időszakban nem volt átkódolás.',
+            history_rec: 'Lejátszási előzmények rögzítése', history_rec_h: 'Minden befejezett lejátszás elmentődik az Előzményekhez és a Statisztikához.',
+            history_days: 'Előzmények megőrzése', history_days_h: 'Napokban; 0 = mindent megtart.',
+            history_clear: 'Előzmények törlése', history_clear_h: 'Az összes rögzített lejátszás törlése.', history_clear_sure: 'Kattints újra a törléshez', history_cleared: 'Törölve',
             nav_live: 'Élő', back: 'Vissza', interval_l: 'Frissítési gyakoriság',
             auto_refresh_h: 'Az élő adatok maguktól frissülnek.', interval_h: 'Milyen gyakran, másodpercben (1–60).',
             show_paths_h: 'A forrás és az átkódolás kimenetének fájl- és mappaútvonalai.', show_cmd_h: 'A teljes ffmpeg parancssor a részletekben.',
@@ -525,8 +615,11 @@
     function showPage(name) {
         currentPage = name;
         page.querySelectorAll('.si-nav [data-page]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-page') === name)); });
-        page.querySelector('#siPageLive').hidden = name !== 'live';
-        page.querySelector('#siPageSettings').hidden = name !== 'settings';
+        ['live', 'history', 'stats', 'settings'].forEach(function (n) {
+            page.querySelector('#siPage' + n.charAt(0).toUpperCase() + n.slice(1)).hidden = name !== n;
+        });
+        if (name === 'history') renderHistory();
+        if (name === 'stats') renderStats();
     }
 
     /* ---------- history and charts ---------- */
@@ -962,6 +1055,248 @@
         return h;
     }
 
+    /* ---------- history and statistics ---------- */
+    var hState = { days: 30, user: '', client: '', mode: '', q: '' };
+    var sDays = 30;
+    var historyCache = {};   // days -> { at, data }
+    function fetchHistory(days) {
+        var c = historyCache[days];
+        if (c && Date.now() - c.at < 60000) return Promise.resolve(c.data);
+        return ApiClient.getJSON(ApiClient.getUrl('StreamJelly/History', { days: days })).then(function (data) {
+            historyCache[days] = { at: Date.now(), data: data };
+            return data;
+        });
+    }
+    function duration(sec) {
+        sec = Math.round(sec || 0);
+        var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+        if (m === 60) { h++; m = 0; }
+        return h ? h + ' ' + t('dur_h') + (m ? ' ' + m + ' ' + t('dur_m') : '') : m + ' ' + t('dur_m');
+    }
+    function dayKey(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function dayLabel(d) {
+        var today = new Date(), y = new Date(); y.setDate(today.getDate() - 1);
+        var full = d.toLocaleDateString(LANG === 'hu' ? 'hu-HU' : 'en-GB', { month: 'long', day: 'numeric', weekday: 'long' });
+        if (dayKey(d) === dayKey(today)) return { t: t('today'), s: full };
+        if (dayKey(d) === dayKey(y)) return { t: t('yesterday'), s: full };
+        return { t: full, s: '' };
+    }
+    function hm(d) { return d.toLocaleTimeString(LANG === 'hu' ? 'hu-HU' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); }
+    function periodSeg(current, attr) {
+        return '<div class="si-seg" role="group">' + [[7, 'p_7'], [30, 'p_30'], [90, 'p_90'], [0, 'p_all']].map(function (p) {
+            return '<button type="button" ' + attr + '="' + p[0] + '" aria-pressed="' + (current === p[0]) + '">' + esc(t(p[1])) + '</button>';
+        }).join('') + '</div>';
+    }
+    function uniq(list, f) {
+        var seen = {}, out = [];
+        list.forEach(function (r) { var v = f(r); if (v && !seen[v]) { seen[v] = 1; out.push(v); } });
+        return out.sort(function (a, b) { return a.localeCompare(b); });
+    }
+    function clientOf(r) { return join([r.client, r.deviceName], ', '); }
+    function recFormat(r) {
+        // what changed: source -> output, only for the parts that changed
+        var parts = [];
+        if (r.playMethod === 'Transcode' || r.playMethod === 'DirectStream') {
+            if (r.isVideoDirect === false && r.outVideoCodec) parts.push(join([res(r.sourceWidth, r.sourceHeight), codec(r.sourceVideoCodec)], ' ') + ' → ' + join([res(r.outWidth, r.outHeight), codec(r.outVideoCodec)], ' '));
+            if (r.isAudioDirect === false && r.outAudioCodec) parts.push(codec(r.sourceAudioCodec) + ' → ' + codec(r.outAudioCodec));
+            if (r.sourceContainer && r.outContainer && String(r.sourceContainer).split(',')[0].toLowerCase() !== String(r.outContainer).toLowerCase()) parts.push(String(r.sourceContainer).split(',')[0].toUpperCase() + ' → ' + String(r.outContainer).toUpperCase());
+        } else {
+            parts.push(join([res(r.sourceWidth, r.sourceHeight), codec(r.sourceVideoCodec), range(r.sourceVideoRange)], ' ') + (r.sourceAudioCodec ? ', ' + codec(r.sourceAudioCodec) : ''));
+        }
+        return parts.filter(function (x) { return x && x.trim(); });
+    }
+    function historyRow(r) {
+        var start = new Date(r.startUtc), end = new Date(r.endUtc);
+        var mode = r.playMethod || 'Unknown';
+        var sub = r.seriesName ? episode({ seasonNumber: r.seasonNumber, episodeNumber: r.episodeNumber }) : (r.productionYear || '');
+        var thumb = r.posterItemId ? ApiClient.getUrl('Items/' + r.posterItemId + '/Images/Primary', { maxHeight: 120, quality: 80 }) : '';
+        var fmt = recFormat(r);
+        return '<div class="si-hrow">'
+            + '<div class="si-hthumb"' + (thumb ? ' style="background-image:url(\'' + thumb + '\')"' : '') + '></div>'
+            + '<div class="si-hmain"><div class="si-htitle">' + esc(r.seriesName || r.itemName || '') + (sub ? '<small>' + esc(r.seriesName ? sub + ' · ' + (r.itemName || '') : sub) + '</small>' : '') + '</div>'
+            + '<div class="si-hwho">' + esc(join([r.userName, clientOf(r), r.remoteEndPoint])) + '</div>'
+            + '<div class="si-hfmt"><span class="si-badge m-' + esc(mode) + '">' + esc(modeName[mode] || mode) + '</span>'
+            + fmt.map(function (f) { return '<span class="si-spec">' + esc(f) + '</span>'; }).join('')
+            + (r.hardwareAcceleration ? '<span class="si-spec">HW: ' + esc(String(r.hardwareAcceleration).toUpperCase()) + '</span>' : '')
+            + (r.transcodeReasons || []).map(function (x) { return '<span class="si-reason">' + esc(reasonName[x] || x) + '</span>'; }).join('')
+            + '</div></div>'
+            + '<div class="si-hside"><span><b>' + hm(start) + '–' + hm(end) + '</b></span>'
+            + '<span>' + esc(duration(r.watchedSeconds)) + ' ' + esc(t('watched')) + (r.playedToCompletion ? ', ' + esc(t('completed')) : '') + '</span>'
+            + (r.bytesSent ? '<span>' + esc(bytes(r.bytesSent)) + ' ' + esc(t('sent')) + '</span>' : '')
+            + '</div></div>';
+    }
+    function renderHistory() {
+        var box = page.querySelector('#siPageHistory');
+        fetchHistory(hState.days).then(function (data) {
+            var all = data.records || [];
+            var list = all.filter(function (r) {
+                if (hState.user && r.userName !== hState.user) return false;
+                if (hState.client && clientOf(r) !== hState.client) return false;
+                if (hState.mode && r.playMethod !== hState.mode) return false;
+                if (hState.q) {
+                    var hay = (join([r.itemName, r.seriesName], ' ') || '').toLowerCase();
+                    if (hay.indexOf(hState.q.toLowerCase()) < 0) return false;
+                }
+                return true;
+            });
+            var focusSearch = document.activeElement && document.activeElement.id === 'siHq';
+            var h = '<div class="si-filters si-glass">' + periodSeg(hState.days, 'data-hdays')
+                + '<select id="siHu" aria-label="' + esc(t('f_users')) + '"><option value="">' + esc(t('f_users')) + '</option>' + uniq(all, function (r) { return r.userName; }).map(function (u) { return '<option' + (u === hState.user ? ' selected' : '') + '>' + esc(u) + '</option>'; }).join('') + '</select>'
+                + '<select id="siHc" aria-label="' + esc(t('f_clients')) + '"><option value="">' + esc(t('f_clients')) + '</option>' + uniq(all, clientOf).map(function (c) { return '<option' + (c === hState.client ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>'
+                + '<select id="siHm" aria-label="' + esc(t('f_modes')) + '"><option value="">' + esc(t('f_modes')) + '</option>' + ['DirectPlay', 'DirectStream', 'Transcode'].map(function (m) { return '<option value="' + m + '"' + (m === hState.mode ? ' selected' : '') + '>' + esc(modeName[m]) + '</option>'; }).join('') + '</select>'
+                + '<input type="search" id="siHq" placeholder="' + esc(t('f_search')) + '" value="' + esc(hState.q) + '">'
+                + '</div>';
+            if (!data.enabled) h += '<div class="si-error">' + esc(t('h_disabled')) + '</div>';
+            if (!all.length) {
+                h += '<div class="si-empty">' + (JELLY || '') + '<b>' + esc(t('h_empty_title')) + '</b>' + esc(t('h_empty_text')) + '</div>';
+            } else if (!list.length) {
+                h += '<div class="si-empty"><b>' + esc(t('h_nomatch')) + '</b></div>';
+            } else {
+                var watched = list.reduce(function (a, r) { return a + (r.watchedSeconds || 0); }, 0);
+                h += '<div class="si-hsum">' + esc(t('h_count', { n: list.length, d: duration(watched) })) + '</div>';
+                var lastDay = '';
+                list.forEach(function (r) {
+                    var d = new Date(r.endUtc), k = dayKey(d);
+                    if (k !== lastDay) { var l = dayLabel(d); h += '<h4 class="si-day">' + esc(l.t) + (l.s ? '<small>' + esc(l.s) + '</small>' : '') + '</h4>'; lastDay = k; }
+                    h += historyRow(r);
+                });
+            }
+            box.innerHTML = h;
+            if (focusSearch) { var q = box.querySelector('#siHq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+        }, function (err) {
+            box.innerHTML = '<div class="si-error">' + esc(t('error', { e: err && err.status ? 'HTTP ' + err.status : String(err) })) + '</div>';
+        });
+    }
+
+    var MODES = ['DirectPlay', 'DirectStream', 'Transcode'];
+    var MODE_COLOR = { DirectPlay: '#3fd68f', DirectStream: '#5aa9ff', Transcode: '#ffb23f', Unknown: 'rgba(235,240,245,.4)' };
+    function modeCounts(list) {
+        var c = { DirectPlay: 0, DirectStream: 0, Transcode: 0, Unknown: 0 };
+        list.forEach(function (r) { c[MODES.indexOf(r.playMethod) >= 0 ? r.playMethod : 'Unknown']++; });
+        return c;
+    }
+    function stackBar(c, total, small) {
+        return '<div class="si-stack' + (small ? ' sm' : '') + '">' + MODES.concat(['Unknown']).map(function (m) {
+            return c[m] ? '<i class="c-' + m + '" style="width:' + (100 * c[m] / total).toFixed(2) + '%" title="' + esc((modeName[m] || m) + ': ' + c[m]) + '"></i>' : '';
+        }).join('') + '</div>';
+    }
+    function pct(n, total) { return total ? Math.round(100 * n / total) + ' %' : '–'; }
+    function groupRows(list, keyFn) {
+        var groups = {};
+        list.forEach(function (r) { var k = keyFn(r) || '–'; (groups[k] = groups[k] || []).push(r); });
+        return Object.keys(groups).map(function (k) { return { k: k, list: groups[k] }; }).sort(function (a, b) { return b.list.length - a.list.length; });
+    }
+    function timeChart(list, days) {
+        // one stacked bar per day (per week for long periods)
+        var now = new Date(); now.setHours(0, 0, 0, 0);
+        var first = days ? new Date(now.getTime() - (days - 1) * 864e5)
+            : list.reduce(function (m, r) { var d = new Date(r.endUtc); return d < m ? d : m; }, now);
+        first = new Date(first); first.setHours(0, 0, 0, 0);
+        var spanDays = Math.round((now - first) / 864e5) + 1;
+        var step = spanDays > 120 ? 7 : 1;
+        var n = Math.ceil(spanDays / step);
+        var buckets = []; for (var i = 0; i < n; i++) buckets.push({ DirectPlay: 0, DirectStream: 0, Transcode: 0, Unknown: 0 });
+        list.forEach(function (r) {
+            var d = new Date(r.endUtc); d.setHours(0, 0, 0, 0);
+            var idx = Math.floor(Math.round((d - first) / 864e5) / step);
+            if (idx >= 0 && idx < n) buckets[idx][MODES.indexOf(r.playMethod) >= 0 ? r.playMethod : 'Unknown']++;
+        });
+        var max = Math.max.apply(null, buckets.map(function (b) { return b.DirectPlay + b.DirectStream + b.Transcode + b.Unknown; }).concat([1]));
+        var W = n * 10, H = 150, bw = 7;
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+        buckets.forEach(function (b, i) {
+            var y = H;
+            var label = new Date(first.getTime() + i * step * 864e5).toLocaleDateString(LANG === 'hu' ? 'hu-HU' : 'en-GB', { month: 'short', day: 'numeric' });
+            MODES.concat(['Unknown']).forEach(function (m) {
+                if (!b[m]) return;
+                var hgt = (b[m] / max) * (H - 4);
+                y -= hgt;
+                svg += '<rect x="' + (i * 10 + 1.5) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + hgt.toFixed(1) + '" rx="1.5" fill="' + MODE_COLOR[m] + '"><title>' + esc(label + ' – ' + (modeName[m] || m) + ': ' + b[m]) + '</title></rect>';
+            });
+        });
+        svg += '</svg>';
+        var lab = function (i) { return new Date(first.getTime() + i * step * 864e5).toLocaleDateString(LANG === 'hu' ? 'hu-HU' : 'en-GB', { month: 'short', day: 'numeric' }); };
+        return { title: step === 7 ? t('s_weekly') : t('s_daily'), html: '<div class="si-chart">' + svg + '<div class="si-chart-x"><span>' + esc(lab(0)) + '</span><span>' + esc(lab(Math.floor((n - 1) / 2))) + '</span><span>' + esc(lab(n - 1)) + '</span></div></div>' };
+    }
+    function hoursChart(list) {
+        var b = []; for (var i = 0; i < 24; i++) b.push(0);
+        list.forEach(function (r) { b[new Date(r.startUtc).getHours()]++; });
+        var max = Math.max.apply(null, b.concat([1]));
+        var W = 240, H = 120;
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sjhours" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0F7"/><stop offset="1" stop-color="#8B3FF0"/></linearGradient></defs>';
+        b.forEach(function (v, i) {
+            var hgt = (v / max) * (H - 4);
+            svg += '<rect x="' + (i * 10 + 1.5) + '" y="' + (H - hgt).toFixed(1) + '" width="7" height="' + Math.max(hgt, v ? 1 : 0).toFixed(1) + '" rx="2" fill="url(#sjhours)"><title>' + i + ':00 – ' + v + '</title></rect>';
+        });
+        svg += '</svg>';
+        return '<div class="si-chart">' + svg + '<div class="si-chart-x"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></div>';
+    }
+    function renderStats() {
+        var box = page.querySelector('#siPageStats');
+        fetchHistory(sDays).then(function (data) {
+            var list = data.records || [];
+            var h = '<div class="si-filters si-glass">' + periodSeg(sDays, 'data-sdays') + '</div>';
+            if (!data.enabled) h += '<div class="si-error">' + esc(t('h_disabled')) + '</div>';
+            if (!list.length) {
+                box.innerHTML = h + '<div class="si-empty">' + (JELLY || '') + '<b>' + esc(t('s_none')) + '</b></div>';
+                return;
+            }
+            var c = modeCounts(list), total = list.length;
+            var watched = list.reduce(function (a, r) { return a + (r.watchedSeconds || 0); }, 0);
+            var sent = list.reduce(function (a, r) { return a + (r.bytesSent || 0); }, 0);
+            h += '<div class="si-stiles">'
+                + '<div class="si-total"><b>' + total + '</b><span>' + esc(t('s_plays')) + '</span></div>'
+                + '<div class="si-total"><b>' + esc(duration(watched)) + '</b><span>' + esc(t('s_watched')) + '</span></div>'
+                + '<div class="si-total' + (c.Transcode ? ' is-transcode' : '') + '"><b>' + pct(c.Transcode, total) + '</b><span>' + esc(t('s_tr_share')) + '</span></div>'
+                + (sent ? '<div class="si-total"><b>' + esc(bytes(sent)) + '</b><span>' + esc(t('s_data')) + '</span></div>' : '')
+                + '</div>';
+
+            h += '<section class="si-spanel si-glass"><h3>' + esc(t('s_modes')) + '</h3>' + stackBar(c, total)
+                + '<div class="si-legend">' + MODES.map(function (m) { return '<span style="--dot:' + MODE_COLOR[m] + '">' + esc(modeName[m]) + '<b>' + c[m] + '</b> (' + pct(c[m], total) + ')</span>'; }).join('') + '</div></section>';
+
+            var tc = timeChart(list, sDays);
+            h += '<section class="si-spanel si-glass"><h3>' + esc(tc.title) + '</h3>' + tc.html
+                + '<div class="si-legend">' + MODES.map(function (m) { return '<span style="--dot:' + MODE_COLOR[m] + '">' + esc(modeName[m]) + '</span>'; }).join('') + '</div></section>';
+
+            // transcode reasons, with the tip for the most common one
+            var rc = {};
+            list.forEach(function (r) { (r.transcodeReasons || []).forEach(function (x) { rc[x] = (rc[x] || 0) + 1; }); });
+            var reasons = Object.keys(rc).sort(function (a, b) { return rc[b] - rc[a]; });
+            h += '<section class="si-spanel si-glass"><h3>' + esc(t('s_reasons')) + '</h3>';
+            if (!reasons.length) {
+                h += '<div class="si-graph-note">' + esc(t('s_no_reasons')) + '</div>';
+            } else {
+                var rmax = rc[reasons[0]];
+                h += '<div class="si-bars">' + reasons.map(function (x) {
+                    return '<div class="si-barrow"><span>' + esc(reasonName[x] || x) + '</span><div class="si-bar"><i style="width:' + (100 * rc[x] / rmax).toFixed(1) + '%"></i></div><b>' + esc(t('s_times', { n: rc[x] })) + '</b></div>';
+                }).join('') + '</div>';
+                var top = reasons[0];
+                var k = /Bitrate/.test(top) ? 'tip_bitrate' : (/^Video(Profile|Level|BitDepth|Resolution|Framerate|CodecTag)|^RefFrames|^Anamorphic|^Interlaced/.test(top) ? 'tip_profile' : 'tip_' + top);
+                if (I18N.en[k]) {
+                    var ex = list.filter(function (r) { return (r.transcodeReasons || []).indexOf(top) >= 0; })[0] || {};
+                    var args = { c: ex.sourceContainer ? String(ex.sourceContainer).split(',')[0].toUpperCase() : '', v: codec(ex.sourceVideoCodec), a: codec(ex.sourceAudioCodec), s: codec(ex.sourceSubtitleCodec) || 'PGS', r: range(ex.sourceVideoRange) || 'HDR' };
+                    var fill = function (txt) { return txt.replace(/\{(\w)\}/g, function (m, kk) { return args[kk] !== undefined ? args[kk] : m; }); };
+                    var tip = t(k);
+                    h += '<div class="si-tips" style="margin-top:1em"><div class="si-tip"><div class="si-tip-ic">i</div><div><b>' + esc(t('s_top', { r: reasonName[top] || top })) + ' – ' + esc(fill(tip[0])) + '</b><span>' + esc(fill(tip[1])) + '</span></div></div></div>';
+                }
+            }
+            h += '</section>';
+
+            var groupPanel = function (title, groups) {
+                return '<section class="si-spanel si-glass"><h3>' + esc(title) + '</h3><div class="si-bars">' + groups.slice(0, 12).map(function (g) {
+                    var gc = modeCounts(g.list);
+                    return '<div class="si-barrow"><span>' + esc(g.k) + '<small>' + esc(t('s_tr_of', { p: pct(gc.Transcode, g.list.length) })) + '</small></span>' + stackBar(gc, g.list.length, true) + '<b>' + g.list.length + '</b></div>';
+                }).join('') + '</div></section>';
+            };
+            h += groupPanel(t('s_clients'), groupRows(list, clientOf));
+            h += groupPanel(t('s_users'), groupRows(list, function (r) { return r.userName; }));
+            h += '<section class="si-spanel si-glass"><h3>' + esc(t('s_hours')) + '</h3>' + hoursChart(list) + '</section>';
+            box.innerHTML = h;
+        }, function (err) {
+            box.innerHTML = '<div class="si-error">' + esc(t('error', { e: err && err.status ? 'HTTP ' + err.status : String(err) })) + '</div>';
+        });
+    }
+
     function load() {
         if (!document.body.contains(page)) { stop(); return; }
         ApiClient.getJSON(ApiClient.getUrl('StreamJelly/Sessions')).then(function (data) {
@@ -994,6 +1329,8 @@
             page.querySelector('#siShowPaths').checked = !!cfg.ShowPaths;
             page.querySelector('#siShowCmd').checked = !!cfg.ShowFfmpegCommand;
             page.querySelector('#siShowPreview').checked = !!cfg.ShowPreview;
+            page.querySelector('#siHistory').checked = cfg.EnableHistory !== false;
+            page.querySelector('#siHistoryDays').value = cfg.HistoryDays === undefined || cfg.HistoryDays === null ? 90 : cfg.HistoryDays;
         }, function () { });
     }
 
@@ -1014,11 +1351,53 @@
             cfg.ShowPaths = page.querySelector('#siShowPaths').checked;
             cfg.ShowFfmpegCommand = page.querySelector('#siShowCmd').checked;
             cfg.ShowPreview = page.querySelector('#siShowPreview').checked;
+            cfg.EnableHistory = page.querySelector('#siHistory').checked;
+            cfg.HistoryDays = Math.max(0, parseInt(page.querySelector('#siHistoryDays').value, 10) || 0);
+            historyCache = {};
             return ApiClient.updatePluginConfiguration(pluginId, cfg);
         }).then(function () {
             btn.textContent = t('saved');
             setTimeout(function () { btn.textContent = t('save'); }, 1500);
             start();
+        });
+    });
+    var hp = page.querySelector('#siPageHistory');
+    hp.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-hdays]');
+        if (b) { hState.days = +b.getAttribute('data-hdays'); renderHistory(); }
+    });
+    hp.addEventListener('change', function (e) {
+        if (e.target.id === 'siHu') hState.user = e.target.value;
+        if (e.target.id === 'siHc') hState.client = e.target.value;
+        if (e.target.id === 'siHm') hState.mode = e.target.value;
+        if (/^siH[ucm]$/.test(e.target.id)) renderHistory();
+    });
+    var qTimer = null;
+    hp.addEventListener('input', function (e) {
+        if (e.target.id !== 'siHq') return;
+        hState.q = e.target.value;
+        clearTimeout(qTimer);
+        qTimer = setTimeout(renderHistory, 250);
+    });
+    page.querySelector('#siPageStats').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sdays]');
+        if (b) { sDays = +b.getAttribute('data-sdays'); renderStats(); }
+    });
+    var clearArmed = null;
+    page.querySelector('#siClear').addEventListener('click', function () {
+        var btn = this;
+        if (!clearArmed) {
+            btn.classList.add('sure');
+            btn.textContent = t('history_clear_sure');
+            clearArmed = setTimeout(function () { clearArmed = null; btn.classList.remove('sure'); btn.textContent = t('history_clear'); }, 4000);
+            return;
+        }
+        clearTimeout(clearArmed); clearArmed = null;
+        ApiClient.ajax({ type: 'DELETE', url: ApiClient.getUrl('StreamJelly/History') }).then(function () {
+            historyCache = {};
+            btn.classList.remove('sure');
+            btn.textContent = t('history_cleared');
+            setTimeout(function () { btn.textContent = t('history_clear'); }, 1500);
         });
     });
     page.querySelector('#siAuto').addEventListener('change', start);

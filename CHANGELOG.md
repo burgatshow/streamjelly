@@ -8,6 +8,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow the plu
 
 ## English
 
+### [2.1.0] – 2026-11-28
+#### Added
+- *History* page: every finished playback, grouped by day (today, yesterday, then dates): title, user, client, address, playback mode, what changed (e.g. `4K HEVC → 1080p H.264`, `MKV → MP4`), hardware acceleration, reasons, start–end time, watched time, watched to the end, data sent. Filters: 7 / 30 / 90 days or all, user, client, mode, title search.
+- *Statistics* page for 7 / 30 / 90 days or everything: playbacks, watched time, transcode share, data sent; playback modes; playbacks per day (per week for long periods); why playback is not direct, with a tip for the most common reason; clients and users with their mode split; time of day.
+- Settings: record playback history (on by default), how long to keep it (days, default 90; 0 keeps everything), delete the history (click twice).
+- Server: a background service follows the playback events and writes one line per finished playback to `data/streamjelly/history.jsonl`; very short starts are skipped, playbacks without reports for 10 minutes are closed; old records are dropped by the retention setting.
+- API: `GET /StreamJelly/History?days=` and `DELETE /StreamJelly/History` (admin only).
+
 ### [2.0.0] – 2026-11-28
 #### Added
 - Navigation in the SeeJelly style: *Live* and *Settings* pages, pill-shaped tabs.
@@ -130,6 +138,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow the plu
 ---
 
 ## Magyar
+
+### [2.1.0] – 2026-11-28
+#### Új
+- *Előzmények* oldal: minden befejezett lejátszás napok szerint (ma, tegnap, majd dátum): cím, felhasználó, kliens, cím (IP), lejátszási mód, mi változott (pl. `4K HEVC → 1080p H.264`, `MKV → MP4`), hardveres gyorsítás, okok, kezdés–befejezés, nézett idő, végignézve, kiküldött adat. Szűrők: 7 / 30 / 90 nap vagy mind, felhasználó, kliens, mód, keresés címre.
+- *Statisztika* oldal 7 / 30 / 90 napra vagy mindenre: lejátszások, nézett idő, átkódolási arány, kiküldött adat; lejátszási módok; lejátszások naponta (hosszú időszaknál hetente); miért nem közvetlen a lejátszás, a leggyakoribb okra tippel; kliensek és felhasználók a módok megoszlásával; napszakok.
+- Beállítások: lejátszási előzmények rögzítése (alapból bekapcsolva), megőrzési idő (napokban, alapból 90; 0 = mindent megtart), előzmények törlése (két kattintással).
+- Szerver: egy háttérszolgáltatás követi a lejátszási eseményeket, és minden befejezett lejátszásról egy sort ír a `data/streamjelly/history.jsonl` fájlba; a nagyon rövid indításokat kihagyja, a 10 percig jelentés nélküli lejátszásokat lezárja; a régi bejegyzéseket a megőrzési idő szerint törli.
+- API: `GET /StreamJelly/History?days=` és `DELETE /StreamJelly/History` (csak rendszergazdának).
 
 ### [2.0.0] – 2026-11-28
 #### Új
