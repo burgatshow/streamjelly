@@ -112,13 +112,6 @@ Administrator only. Returns JSON (camelCase) with every session that is playing 
 - **Plugin card image not updated** – Jellyfin reads `thumb.png` from the plugin folder on every request, no restart needed; the browser caches it, so reload with Cmd+Shift+R or use a private window.
 - **Client IP shows localhost** – Jellyfin is behind a reverse proxy. Add the proxy address (usually `127.0.0.1, ::1`) to Dashboard → Networking → *Known proxies*, make sure the proxy sends `X-Forwarded-For`, then restart Jellyfin.
 
-### Releasing
-
-1. Bump the version in `Jellyfin.Plugin.StreamJelly.csproj` (`AssemblyVersion`, `FileVersion`), `meta.json` and `build.sh`, and add the version to `CHANGELOG.md`.
-2. Run `sh release.sh`. It builds the plugin (with the .NET SDK if installed, otherwise in Docker), creates `dist/streamjelly_<version>.zip` and `dist/release-notes.md`, and adds the version (download link, MD5 checksum) to `manifest.json`.
-3. On GitHub create a release with the tag `v<version>` (e.g. `v1.6.0`), use the release notes and attach the zip.
-4. Commit and push `manifest.json` (with the version bump). Jellyfin servers that use the repository then see the update.
-
 ### Project layout
 
 ```
@@ -241,13 +234,6 @@ Csak rendszergazdának. JSON-t ad vissza (camelCase) minden lejátszó munkamene
 - **„Egy hiba történt a plugin adatainak lekérdezésekor az adattárból”** – a plugin adatlapján jelenik meg, ha a StreamJelly kézzel van telepítve, és az adattára nincs hozzáadva. Ártalmatlan; az adattár hozzáadásával (lásd Telepítés) eltűnik.
 - **Nem frissül a plugin képe** – a Jellyfin minden kérésnél a plugin mappájából olvassa a `thumb.png`-t, újraindítás nem kell; a böngésző viszont gyorsítótárazza, ezért Cmd+Shift+R vagy privát ablak.
 - **A kliens IP-je localhost** – a Jellyfin fordított proxy mögött van. Vezérlőpult → Hálózat → *Ismert proxyk* mezőbe írd be a proxy címét (általában `127.0.0.1, ::1`), a proxy küldje az `X-Forwarded-For` fejlécet, majd indítsd újra a Jellyfint.
-
-### Kiadás
-
-1. Emeld a verziót a `Jellyfin.Plugin.StreamJelly.csproj`-ban (`AssemblyVersion`, `FileVersion`), a `meta.json`-ban és a `build.sh`-ban, és írd be a `CHANGELOG.md`-be.
-2. Futtasd: `sh release.sh`. Lefordítja a plugint (.NET SDK-val, ha telepítve van, különben Dockerben), elkészíti a `dist/streamjelly_<verzió>.zip`-et és a `dist/release-notes.md`-t, és felveszi a verziót (letöltési link, MD5 ellenőrzőösszeg) a `manifest.json`-ba.
-3. GitHubon készíts release-t `v<verzió>` taggel (pl. `v1.6.0`), a kiadási megjegyzéssel és a zip csatolásával.
-4. Commitold és pushold a `manifest.json`-t (a verzióemeléssel együtt). Az adattárat használó Jellyfin szerverek ezután látják a frissítést.
 
 ### Felépítés
 
