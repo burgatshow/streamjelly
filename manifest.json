@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/burgatshow/streamjelly/main/assets/thumb.png",
     "versions": [
       {
+        "version": "2.1.1.0",
+        "changelog": "#### Fixed\n- The page header (logo and live tiles) collapsed into a thin strip: the bars on the Statistics page reused its CSS class name.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/burgatshow/streamjelly/releases/download/v2.1.1/streamjelly_2.1.1.0.zip",
+        "checksum": "eb63236e10076f290133cfc32ba2afa2",
+        "timestamp": "2026-11-29T07:30:58.0000000Z"
+      },
+      {
         "version": "2.1.0.0",
         "changelog": "#### Added\n- *History* page: every finished playback, grouped by day (today, yesterday, then dates): title, user, client, address, playback mode, what changed (e.g. `4K HEVC → 1080p H.264`, `MKV → MP4`), hardware acceleration, reasons, start–end time, watched time, watched to the end, data sent. Filters: 7 / 30 / 90 days or all, user, client, mode, title search.\n- *Statistics* page for 7 / 30 / 90 days or everything: playbacks, watched time, transcode share, data sent; playback modes; playbacks per day (per week for long periods); why playback is not direct, with a tip for the most common reason; clients and users with their mode split; time of day.\n- Settings: record playback history (on by default), how long to keep it (days, default 90; 0 keeps everything), delete the history (click twice).\n- Server: a background service follows the playback events and writes one line per finished playback to `data/streamjelly/history.jsonl`; very short starts are skipped, playbacks without reports for 10 minutes are closed; old records are dropped by the retention setting.\n- API: `GET /StreamJelly/History?days=` and `DELETE /StreamJelly/History` (admin only).",
         "targetAbi": "12.4.0.0",
